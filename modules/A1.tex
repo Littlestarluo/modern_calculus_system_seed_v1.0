@@ -1,0 +1,50 @@
+\section{从逐方向斜率到统一一阶模型}
+\AOneLandmark
+
+\subsection{终点先行：导数是局部线性模型}
+\begin{narrativebox}
+一元导数最重要的表达不是孤立的极限值，而是
+\[
+  f(x+h)=f(x)+f'(x)h+o(|h|).
+\]
+它说明函数的真实增量可以拆成一个关于扰动 $h$ 的线性主项与一个相对 $|h|$ 可忽略的余项。在一维中，每个线性映射 $\mathbb R\to\mathbb R$ 都等同于“乘以一个数”，所以我们习惯把整个映射 $h\mapsto f'(x)h$ 压缩成数字 $f'(x)$；多维和无限维中必须恢复这个被隐藏的线性映射。
+\end{narrativebox}
+
+\subsection{三个强度：逐方向、线性一致、统一余项}
+暂不公布标准名称，只比较
+\begin{align*}
+\mathrm{(D)}\;&:\quad \forall v\in X,\quad D_vF(x):=\lim_{t\to0}\frac{F(x+tv)-F(x)}{t}\ \exists,\\
+\mathrm{(G)}\;&:\quad \exists A\in\mathcal L(X,Y),\quad \forall v\in X,\quad D_vF(x)=Av,\\
+\mathrm{(F)}\;&:\quad \exists A\in\mathcal L(X,Y),\quad
+\lim_{h\to0}\frac{\lVert F(x+h)-F(x)-Ah\rVert_Y}{\lVert h\rVert_X}=0.
+\end{align*}
+性质 $\mathrm{(D)}$ 只沿每条固定直线分别观察；$\mathrm{(G)}$ 要求这些斜率能由同一个连续线性映射表示；$\mathrm{(F)}$ 进一步要求该映射统一控制所有趋近方式。因而预期
+\[
+  \mathrm{(F)}\Longrightarrow\mathrm{(G)}\Longrightarrow\mathrm{(D)},
+\]
+而两个逆命题必须分别检验。
+
+\subsection{S 轨示范：逐方向导数不推出线性一致}
+\begin{sboxenv}[S-A1.1：方向斜率不一定线性]
+\begin{align*}
+f(x,y)
+&:=\begin{cases}
+\dfrac{x^3}{x^2+y^2},&(x,y)\neq0,\\[1mm]
+0,&(x,y)=0;
+\end{cases}\\
+|f(x,y)|
+&=\frac{|x|^3}{x^2+y^2}\le |x|\le\lVert(x,y)\rVert_2
+\Longrightarrow f(x,y)\xrightarrow[(x,y)\to0]{}0;\\
+v=(a,b)\neq0:\qquad
+f(tv)
+&=t\frac{a^3}{a^2+b^2},\qquad
+D_vf(0)=\frac{a^3}{a^2+b^2};\\
+D_{(1,0)}f(0)&=1,\qquad D_{(0,1)}f(0)=0,\qquad D_{(1,1)}f(0)=\frac12;\\
+D_{(1,1)}f(0)&\neq D_{(1,0)}f(0)+D_{(0,1)}f(0)
+\Longrightarrow \mathrm{(D)}\nRightarrow\mathrm{(G)}.
+\end{align*}
+\end{sboxenv}
+
+\begin{definitionnote}[术语在必要性显现后出现]
+$\mathrm{(G)}$ 称为 Gâteaux 可微；$\mathrm{(F)}$ 称为 Fréchet 可微。完整模块必须继续给出第二个反例、正式定义、唯一性、连续性、Jacobian 判据与对偶空间接口。本文件只用于版式和工作流原型。
+\end{definitionnote}

@@ -1,0 +1,28 @@
+% Compact symbolic landmark graph. Designed for grayscale and print.
+\newcommand{\AOneLandmark}{%
+\begin{center}
+\begin{tikzpicture}[
+  font=\small,
+  node distance=12mm and 17mm,
+  stage/.style={draw=ink,rounded corners=2.2mm,minimum width=30mm,minimum height=15mm,align=center,fill=white,thick},
+  core/.style={draw=accent,rounded corners=3mm,minimum width=104mm,minimum height=17mm,align=center,fill=pale,very thick},
+  flow/.style={-{Stealth[length=2.5mm]},very thick,draw=accent},
+  thinflow/.style={-{Stealth[length=2mm]},thick,draw=ink},
+  tag/.style={font=\scriptsize,fill=white,inner sep=1.2pt,text=midgray}
+]
+\node[stage] (D) {$\mathrm{(D)}$\\$\{D_vF(x)\}_{v\in X}$};
+\node[stage,right=of D] (G) {$\mathrm{(G)}$\\$\exists A\;\forall v:\ D_vF=Av$};
+\node[stage,right=of G] (F) {$\mathrm{(F)}$\\$\Delta F=Ah+o(\lVert h\rVert)$};
+\draw[flow] (D) -- node[tag,above] {$+\,\mathrm{lin}$} (G);
+\draw[flow] (G) -- node[tag,above] {$+\,\mathrm{unif}$} (F);
+\node[core,below=12mm of G] (core) {$F(x+h)=F(x)+DF(x)[h]+o(\lVert h\rVert)$};
+\draw[thinflow] (D.south) -- (core.north west);
+\draw[thinflow] (G.south) -- (core.north);
+\draw[thinflow] (F.south) -- (core.north east);
+\node[below=5.5mm of core,anchor=north,font=\footnotesize,text=ink] (objects)
+{$h\in X\quad\longmapsto\quad DF(x)\in\mathcal L(X,Y)\quad\longmapsto\quad df_x\in X^*\ (Y=\mathbb R)$};
+\node[below=3.2mm of objects,anchor=north,font=\scriptsize,text=midgray]
+{$\forall v\,\lim_{t\to0}\ \neq\ \lim_{h\to0}$};
+\end{tikzpicture}
+\end{center}%
+}

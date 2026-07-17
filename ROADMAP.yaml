@@ -1,0 +1,43 @@
+project_version: "1.0"
+methodology_version: "1.5"
+modules:
+  - id: A
+    title: "统一表示、传递和利用一阶变化"
+    status: active
+    landmarks:
+      - id: A1
+        title: "逐方向斜率为何不足以形成统一一阶模型"
+        status: draft
+        target_level: L3
+        next_actions:
+          - "审计两组反例的数学正确性与最简性"
+          - "在可读性与紧凑度间完成 v0.3"
+          - "完成 TikZ 地标图与 LaTeX 版式原型"
+          - "补充 R 轨最小诊断"
+      - id: A2
+        title: "抽象一阶变化为何不是天然的梯度向量"
+        status: blocked_by_A1
+        target_level: L3
+      - id: A3
+        title: "度量如何把微分转换为不同的梯度"
+        status: planned
+        target_level: L4
+      - id: A4
+        title: "伴随如何把末端敏感度反向传回输入端"
+        status: planned
+        target_level: L4
+  - id: B
+    title: "局部微分如何累积为边界与全局积分"
+    status: planned
+  - id: C
+    title: "局部可积性失败如何产生拓扑与 Hodge 结构"
+    status: planned
+  - id: D
+    title: "怎样在极限、不可规则集合与无限维中保住积分"
+    status: planned
+  - id: E
+    title: "全局泛函怎样生成弱方程与演化"
+    status: planned
+  - id: F
+    title: "概率分布的局部几何与连续结构的离散编译"
+    status: planned

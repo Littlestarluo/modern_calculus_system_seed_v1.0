@@ -1,0 +1,672 @@
+diff --git a/config/common_environments.tex b/config/common_environments.tex
+new file mode 100644
+index 0000000..29019d2
+--- /dev/null
++++ b/config/common_environments.tex
+@@ -0,0 +1,34 @@
++\newtcolorbox{definitionnote}[1][]{%
++  enhanced,breakable,colback=white,colframe=accent,
++  boxrule=0pt,leftrule=1.1pt,arc=0mm,
++  left=2.4mm,right=1.5mm,top=1.2mm,bottom=1.2mm,
++  before skip=0.75em,after skip=0.75em,
++  title={#1},fonttitle=\bfseries\small,coltitle=ink,
++  colbacktitle=pale,titlerule=0pt
++}
++
++\newenvironment{sflowenv}[1][]{%
++  \par\addvspace{0.50em}%
++  \Needspace{3\baselineskip}%
++  \begingroup\small
++  \noindent\textbf{#1}\par\nobreak
++  \vspace{0.18em}%
++  \noindent{\color{rulegray}\rule{\linewidth}{0.4pt}}\par\nobreak
++  \vspace{0.20em}%
++  \setlength{\abovedisplayskip}{0.35em}%
++  \setlength{\belowdisplayskip}{0.35em}%
++  \setlength{\abovedisplayshortskip}{0.25em}%
++  \setlength{\belowdisplayshortskip}{0.25em}%
++  \setlength{\jot}{2pt}%
++}{%
++  \par\endgroup\addvspace{0.35em}%
++}
++
++\newtcolorbox{rboxenv}[1][]{%
++  enhanced,breakable,colback=pale,colframe=accent!65,
++  boxrule=0.5pt,arc=1mm,
++  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
++  before skip=0.8em,after skip=0.8em,
++  title={#1},fonttitle=\bfseries\small,fontupper=\small,coltitle=ink,
++  colbacktitle=accent!18,titlerule=0pt
++}
+diff --git a/config/common_packages.tex b/config/common_packages.tex
+new file mode 100644
+index 0000000..6780cad
+--- /dev/null
++++ b/config/common_packages.tex
+@@ -0,0 +1,14 @@
++\usepackage[UTF8,scheme=plain]{ctex}
++\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
++\usepackage{amsmath,amssymb,mathtools,bm}
++\usepackage{centernot}
++\usepackage{microtype}
++\usepackage{enumitem}
++\usepackage{tikz}
++\usetikzlibrary{arrows.meta,positioning,fit,calc,decorations.pathreplacing,shapes.geometric}
++\usepackage[most]{tcolorbox}
++\usepackage{fancyhdr}
++\usepackage{hyperref}
++\usepackage{xcolor}
++\usepackage{needspace}
++\usepackage{etoolbox}
+diff --git a/config/common_typography.tex b/config/common_typography.tex
+new file mode 100644
+index 0000000..c257a65
+--- /dev/null
++++ b/config/common_typography.tex
+@@ -0,0 +1,17 @@
++\definecolor{ink}{HTML}{20252B}
++\definecolor{accent}{HTML}{2E5C75}
++\definecolor{pale}{HTML}{F3F7F9}
++\definecolor{rulegray}{HTML}{A7AFB5}
++\definecolor{midgray}{HTML}{5E6870}
++
++\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
++\setlength{\parindent}{2em}
++\setlength{\parskip}{0.28em}
++\setlength{\emergencystretch}{2em}
++\linespread{1.14}
++\setlist{leftmargin=2.15em,itemsep=0.25em,topsep=0.45em}
++\allowdisplaybreaks[2]
++
++\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
++\newcommand{\opnorm}[1]{\left\lVert #1\right\rVert_{\mathrm{op}}}
++\newcommand{\R}{\mathbb R}
+diff --git a/config/common_views.tex b/config/common_views.tex
+new file mode 100644
+index 0000000..edcae6f
+--- /dev/null
++++ b/config/common_views.tex
+@@ -0,0 +1,36 @@
++% Generic N/S/R/all view selector. The entry point supplies
++% \KnowledgeModuleLabel and \KnowledgeView before loading this file.
++\newif\ifKnowledgeShowN
++\newif\ifKnowledgeShowS
++\newif\ifKnowledgeShowR
++\newcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 合并版}
++
++\ifdefstring{\KnowledgeView}{N}{%
++  \KnowledgeShowNtrue
++  \renewcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 阅读讲义}%
++}{}
++\ifdefstring{\KnowledgeView}{S}{%
++  \KnowledgeShowStrue
++  \renewcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 抄写本}%
++}{}
++\ifdefstring{\KnowledgeView}{R}{%
++  \KnowledgeShowRtrue
++  \renewcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 重建页}%
++}{}
++\ifdefstring{\KnowledgeView}{all}{%
++  \KnowledgeShowNtrue
++  \KnowledgeShowStrue
++  \KnowledgeShowRtrue
++}{}
++
++\pagestyle{fancy}
++\fancyhf{}
++\fancyhead[L]{个人现代数学知识系统}
++\fancyhead[R]{\KnowledgeViewLabel}
++\fancyfoot[C]{\thepage}
++\fancypagestyle{plain}{%
++  \fancyhf{}
++  \fancyhead[L]{个人现代数学知识系统}
++  \fancyhead[R]{\KnowledgeViewLabel}
++  \fancyfoot[C]{\thepage}
++}
+diff --git a/config/landmark.tex b/config/landmark.tex
+index a08cbaf..1a3973c 100644
+--- a/config/landmark.tex
++++ b/config/landmark.tex
+@@ -1,63 +1,5 @@
+-% Universal seven-cell knowledge label.
+-% Fixed spatial grammar:
+-%   upper left/middle/right = three successive levels of knowledge;
+-%   centre                  = the landmark result;
+-%   lower left/middle/right = input / acting object / output.
+-% The two upper edge labels state what must be added between levels.
+-% Solid upper arrows mean logical strengthening; the lower arrow is evaluation.
+-\newcommand{\KnowledgeLandmarkBadge}{}
+-
+-\newcommand{\KnowledgeLandmark}[9]{%
+-\begin{center}
+-\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+-  \def\W{162}
+-  \def\A{54}
+-  \def\B{108}
+-  \def\Yone{17}
+-  \def\Ytwo{44}
+-  \def\Ytop{61}
+-
+-  \fill[pale] (0,\Yone) rectangle (\W,\Ytwo);
+-  \draw[very thick,draw=ink,rounded corners=1.4mm]
+-    (0,0) rectangle (\W,\Ytop);
+-  \draw[thick,draw=ink] (0,\Yone) -- (\W,\Yone);
+-  \draw[thick,draw=ink] (0,\Ytwo) -- (\W,\Ytwo);
+-  \draw[draw=rulegray] (\A,0) -- (\A,\Yone);
+-  \draw[draw=rulegray] (\B,0) -- (\B,\Yone);
+-  \draw[draw=rulegray] (\A,\Ytwo) -- (\A,\Ytop);
+-  \draw[draw=rulegray] (\B,\Ytwo) -- (\B,\Ytop);
+-
+-  % Upper row: conditions that strengthen one level into the next.
+-  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
+-    (49,52.5) -- (59,52.5)
+-    node[midway,above=0.6mm,fill=white,inner sep=0.5mm,
+-         font=\scriptsize] {#2};
+-  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
+-    (103,52.5) -- (113,52.5)
+-    node[midway,above=0.6mm,fill=white,inner sep=0.5mm,
+-         font=\scriptsize] {#4};
+-
+-  \node[align=center,text=ink,text width=42mm] at (25,52.5) {#1};
+-  \node[align=center,text=ink,text width=42mm] at (81,52.5) {#3};
+-  \node[align=center,text=ink,text width=42mm] at (137,52.5) {#5};
+-
+-  % Centre: the result; uniqueness or another local guarantee is a badge.
+-  \node[align=center,text=ink,font=\large\bfseries,text width=150mm]
+-    at (81,30.5) {#6};
+-  \node[draw=ink,rounded corners=0.7mm,fill=white,inner xsep=1.5mm,
+-        inner ysep=0.6mm,font=\scriptsize,anchor=north east]
+-    at (159,42) {\KnowledgeLandmarkBadge};
+-
+-  % Lower row: one input is acted on by the already determined operator.
+-  \draw[-{Stealth[length=2.1mm]},semithick,draw=midgray]
+-    (45,8.5) -- (117,8.5);
+-  \node[align=center,text=ink,text width=42mm] at (25,8.5) {#7};
+-  \node[align=center,text=ink,text width=46mm,fill=white,inner sep=1.2mm]
+-    at (81,8.5) {#8};
+-  \node[align=center,text=ink,text width=42mm] at (137,8.5) {#9};
+-\end{tikzpicture}
+-\end{center}%
+-}
++% A1 compatibility wrapper over the universal seven-cell geometry.
++\input{config/landmark_base.tex}
+ 
+ \newcommand{\AOneLandmark}{%
+ \begingroup
+diff --git a/config/landmark_A2.tex b/config/landmark_A2.tex
+new file mode 100644
+index 0000000..b5479a2
+--- /dev/null
++++ b/config/landmark_A2.tex
+@@ -0,0 +1,13 @@
++\newcommand{\ATwoLandmark}{%
++\KnowledgeTransformLandmark
++  {$df_x\in X^*$}
++  {$\substack{+\,g_G\\R_G^{-1}}$}
++  {$\operatorname{grad}_G f(x)\in X$}
++  {$\substack{df_x[h]=g_G(\operatorname{grad}_G f(x),h)\\
++               \operatorname{grad}_G f(x)=R_G^{-1}(df_x)}$}
++  {$\substack{X=\R^n,\ G=G^{\mathsf T}\succ0\\
++               \exists!\,\operatorname{grad}_G f(x)}$}
++  {$h\in X$}
++  {$g_G(\operatorname{grad}_G f(x),h)$}
++  {$df_x[h]\in\R$}%
++}
+diff --git a/config/landmark_base.tex b/config/landmark_base.tex
+new file mode 100644
+index 0000000..cfd4d1a
+--- /dev/null
++++ b/config/landmark_base.tex
+@@ -0,0 +1,106 @@
++% Universal seven-cell knowledge label.
++% Fixed spatial grammar:
++%   upper left/middle/right = three successive levels of knowledge;
++%   centre                  = the landmark result;
++%   lower left/middle/right = input / acting object / output.
++% The two upper edge labels state what must be added between levels.
++% Solid upper arrows mean logical strengthening; the lower arrow is evaluation.
++\newcommand{\KnowledgeLandmarkBadge}{}
++
++\newcommand{\KnowledgeLandmark}[9]{%
++\begin{center}
++\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
++  \def\W{162}
++  \def\A{54}
++  \def\B{108}
++  \def\Yone{17}
++  \def\Ytwo{44}
++  \def\Ytop{61}
++
++  \fill[pale] (0,\Yone) rectangle (\W,\Ytwo);
++  \draw[very thick,draw=ink,rounded corners=1.4mm]
++    (0,0) rectangle (\W,\Ytop);
++  \draw[thick,draw=ink] (0,\Yone) -- (\W,\Yone);
++  \draw[thick,draw=ink] (0,\Ytwo) -- (\W,\Ytwo);
++  \draw[draw=rulegray] (\A,0) -- (\A,\Yone);
++  \draw[draw=rulegray] (\B,0) -- (\B,\Yone);
++  \draw[draw=rulegray] (\A,\Ytwo) -- (\A,\Ytop);
++  \draw[draw=rulegray] (\B,\Ytwo) -- (\B,\Ytop);
++
++  % Upper row: conditions that strengthen one level into the next.
++  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
++    (49,52.5) -- (59,52.5)
++    node[midway,above=0.6mm,fill=white,inner sep=0.5mm,
++         font=\scriptsize] {#2};
++  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
++    (103,52.5) -- (113,52.5)
++    node[midway,above=0.6mm,fill=white,inner sep=0.5mm,
++         font=\scriptsize] {#4};
++
++  \node[align=center,text=ink,text width=42mm] at (25,52.5) {#1};
++  \node[align=center,text=ink,text width=42mm] at (81,52.5) {#3};
++  \node[align=center,text=ink,text width=42mm] at (137,52.5) {#5};
++
++  % Centre: the result; uniqueness or another local guarantee is a badge.
++  \node[align=center,text=ink,font=\large\bfseries,text width=150mm]
++    at (81,30.5) {#6};
++  \node[draw=ink,rounded corners=0.7mm,fill=white,inner xsep=1.5mm,
++        inner ysep=0.6mm,font=\scriptsize,anchor=north east]
++    at (159,42) {\KnowledgeLandmarkBadge};
++
++  % Lower row: one input is acted on by the already determined operator.
++  \draw[-{Stealth[length=2.1mm]},semithick,draw=midgray]
++    (45,8.5) -- (117,8.5);
++  \node[align=center,text=ink,text width=42mm] at (25,8.5) {#7};
++  \node[align=center,text=ink,text width=46mm,fill=white,inner sep=1.2mm]
++    at (81,8.5) {#8};
++  \node[align=center,text=ink,text width=42mm] at (137,8.5) {#9};
++\end{tikzpicture}
++\end{center}%
++}
++
++% Seven-cell variant for a type conversion landmark.
++% Upper row = source type / chosen identification / represented type.
++% Lower row = input / actual evaluation / scalar output.
++\newcommand{\KnowledgeTransformLandmark}[8]{%
++\begin{center}
++\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
++  \def\W{162}
++  \def\A{54}
++  \def\B{108}
++  \def\Yone{17}
++  \def\Ytwo{44}
++  \def\Ytop{61}
++
++  \fill[pale] (0,\Yone) rectangle (\W,\Ytwo);
++  \draw[very thick,draw=ink,rounded corners=1.4mm]
++    (0,0) rectangle (\W,\Ytop);
++  \draw[thick,draw=ink] (0,\Yone) -- (\W,\Yone);
++  \draw[thick,draw=ink] (0,\Ytwo) -- (\W,\Ytwo);
++  \draw[draw=rulegray] (\A,0) -- (\A,\Yone);
++  \draw[draw=rulegray] (\B,0) -- (\B,\Yone);
++  \draw[draw=rulegray] (\A,\Ytwo) -- (\A,\Ytop);
++  \draw[draw=rulegray] (\B,\Ytwo) -- (\B,\Ytop);
++
++  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
++    (46,52.5) -- (116,52.5);
++  \node[align=center,text=ink,text width=42mm] at (25,52.5) {#1};
++  \node[align=center,text=ink,text width=46mm,fill=white,inner sep=1.2mm]
++    at (81,52.5) {#2};
++  \node[align=center,text=ink,text width=42mm] at (137,52.5) {#3};
++
++  \node[align=center,text=ink,font=\large\bfseries,text width=150mm]
++    at (81,30.5) {#4};
++  \node[draw=ink,rounded corners=0.7mm,fill=white,inner xsep=1.5mm,
++        inner ysep=0.6mm,font=\scriptsize,anchor=north east,align=center]
++    at (159,42) {#5};
++
++  \draw[-{Stealth[length=2.1mm]},semithick,draw=midgray]
++    (45,8.5) -- (117,8.5);
++  \node[align=center,text=ink,text width=42mm] at (25,8.5) {#6};
++  \node[align=center,text=ink,text width=54mm,fill=white,inner sep=1.2mm]
++    at (81,8.5) {#7};
++  \node[align=center,text=ink,text width=42mm] at (137,8.5) {#8};
++\end{tikzpicture}
++\end{center}%
++}
+diff --git a/config/preamble.tex b/config/preamble.tex
+index 8ab6b19..1c6d89d 100644
+--- a/config/preamble.tex
++++ b/config/preamble.tex
+@@ -1,102 +1,14 @@
+-\usepackage[UTF8,scheme=plain]{ctex}
+-\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+-\usepackage{amsmath,amssymb,mathtools,bm}
+-\usepackage{centernot}
+-\usepackage{microtype}
+-\usepackage{enumitem}
+-\usepackage{tikz}
+-\usetikzlibrary{arrows.meta,positioning,fit,calc,decorations.pathreplacing,shapes.geometric}
+-\usepackage[most]{tcolorbox}
+-\usepackage{fancyhdr}
+-\usepackage{hyperref}
+-\usepackage{xcolor}
+-\usepackage{needspace}
+-\usepackage{etoolbox}
++% A1 compatibility wrapper over the shared presentation layer.
++\input{config/common_packages.tex}
++\input{config/common_typography.tex}
+ 
+-\definecolor{ink}{HTML}{20252B}
+-\definecolor{accent}{HTML}{2E5C75}
+-\definecolor{pale}{HTML}{F3F7F9}
+-\definecolor{rulegray}{HTML}{A7AFB5}
+-\definecolor{midgray}{HTML}{5E6870}
++\edef\KnowledgeView{\AOneView}
++\def\KnowledgeModuleLabel{A1}
++\input{config/common_views.tex}
+ 
+-\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+-\setlength{\parindent}{2em}
+-\setlength{\parskip}{0.28em}
+-\setlength{\emergencystretch}{2em}
+-\linespread{1.14}
+-\setlist{leftmargin=2.15em,itemsep=0.25em,topsep=0.45em}
+-\allowdisplaybreaks[2]
++\let\ifAOneShowN\ifKnowledgeShowN
++\let\ifAOneShowS\ifKnowledgeShowS
++\let\ifAOneShowR\ifKnowledgeShowR
++\let\AOneViewLabel\KnowledgeViewLabel
+ 
+-% One module source, four reading surfaces.
+-\newif\ifAOneShowN
+-\newif\ifAOneShowS
+-\newif\ifAOneShowR
+-\newcommand{\AOneViewLabel}{A1 · 合并版}
+-\ifdefstring{\AOneView}{N}{%
+-  \AOneShowNtrue
+-  \renewcommand{\AOneViewLabel}{A1 · 阅读讲义}%
+-}{}
+-\ifdefstring{\AOneView}{S}{%
+-  \AOneShowStrue
+-  \renewcommand{\AOneViewLabel}{A1 · 抄写本}%
+-}{}
+-\ifdefstring{\AOneView}{R}{%
+-  \AOneShowRtrue
+-  \renewcommand{\AOneViewLabel}{A1 · 重建页}%
+-}{}
+-\ifdefstring{\AOneView}{all}{%
+-  \AOneShowNtrue
+-  \AOneShowStrue
+-  \AOneShowRtrue
+-}{}
+-
+-\pagestyle{fancy}
+-\fancyhf{}
+-\fancyhead[L]{个人现代数学知识系统}
+-\fancyhead[R]{\AOneViewLabel}
+-\fancyfoot[C]{\thepage}
+-\fancypagestyle{plain}{%
+-  \fancyhf{}
+-  \fancyhead[L]{个人现代数学知识系统}
+-  \fancyhead[R]{\AOneViewLabel}
+-  \fancyfoot[C]{\thepage}
+-}
+-
+-\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+-\newcommand{\opnorm}[1]{\left\lVert #1\right\rVert_{\mathrm{op}}}
+-\newcommand{\R}{\mathbb R}
+-
+-\newtcolorbox{definitionnote}[1][]{%
+-  enhanced,breakable,colback=white,colframe=accent,
+-  boxrule=0pt,leftrule=1.1pt,arc=0mm,
+-  left=2.4mm,right=1.5mm,top=1.2mm,bottom=1.2mm,
+-  before skip=0.75em,after skip=0.75em,
+-  title={#1},fonttitle=\bfseries\small,coltitle=ink,
+-  colbacktitle=pale,titlerule=0pt
+-}
+-
+-\newenvironment{sflowenv}[1][]{%
+-  \par\addvspace{0.50em}%
+-  \Needspace{3\baselineskip}%
+-  \begingroup\small
+-  \noindent\textbf{#1}\par\nobreak
+-  \vspace{0.18em}%
+-  \noindent{\color{rulegray}\rule{\linewidth}{0.4pt}}\par\nobreak
+-  \vspace{0.20em}%
+-  \setlength{\abovedisplayskip}{0.35em}%
+-  \setlength{\belowdisplayskip}{0.35em}%
+-  \setlength{\abovedisplayshortskip}{0.25em}%
+-  \setlength{\belowdisplayshortskip}{0.25em}%
+-  \setlength{\jot}{2pt}%
+-}{%
+-  \par\endgroup\addvspace{0.35em}%
+-}
+-
+-\newtcolorbox{rboxenv}[1][]{%
+-  enhanced,breakable,colback=pale,colframe=accent!65,
+-  boxrule=0.5pt,arc=1mm,
+-  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+-  before skip=0.8em,after skip=0.8em,
+-  title={#1},fonttitle=\bfseries\small,fontupper=\small,coltitle=ink,
+-  colbacktitle=accent!18,titlerule=0pt
+-}
++\input{config/common_environments.tex}
+diff --git a/context/A2_AUDIT.md b/context/A2_AUDIT.md
+new file mode 100644
+index 0000000..2883fba
+--- /dev/null
++++ b/context/A2_AUDIT.md
+@@ -0,0 +1,50 @@
++# A2 数学、认知与版式审计
++
++## 任务身份
++
++- 地标：A2“把微分转换成梯度向量需要什么结构”。
++- 合同：`landmarks/A2_SPEC.md`，状态 `approved`。
++- 状态迁移：`ready → in_progress`；Goal 建立后才开始工程结构和正文。
++- 停止点：成功时只到 `candidate`；不得进入 A3，不得自动冻结。
++
++## 启动前强制限定
++
++- 主教学环境为有限维实内积空间；实 Hilbert 空间版本单独陈述。
++- 不写普通的 $X^*\ne X$，只讨论不同类型与无天然识别。
++- 梯度不增加新的第一阶信息，只是微分在所选度量下的向量表示。
++- 对偶范数、最陡上升、最陡下降和零微分情形必须成链证明。
++- 七栏下排只表示实际求值，不把表示恒等式画成流程节点。
++
++## A1 零回归证据
++
++公共配置抽取后，A1 N/S/R/all 四视图重新构建成功：页数分别为 5/4/1/10；与 `golden/A1/` 的提取文本和 150 DPI 逐页 PNG 哈希完全一致；日志无警告、缺字、 underfull 或 overfull box；黄金文件哈希全部不变。
++
++## 初稿记录
++
++待完成。
++
++## 独立只读审计
++
++### 数学审计
++
++待独立 subagent 报告。
++
++### 认知审计
++
++待独立 subagent 报告。
++
++### 版式审计
++
++待独立 subagent 报告。
++
++## 修订轮次
++
++待审计后记录；最多三轮。
++
++## 构建与逐页验证
++
++待完成。
++
++## Unresolved issues
++
++待最终审计确认。
+diff --git a/context/checkpoints/A2_CHECKPOINTS.md b/context/checkpoints/A2_CHECKPOINTS.md
+new file mode 100644
+index 0000000..79bb5b2
+--- /dev/null
++++ b/context/checkpoints/A2_CHECKPOINTS.md
+@@ -0,0 +1,17 @@
++# A2 隔离检查点
++
++主仓库不创建提交。补丁由 `build/checkpoints/A2_repo/` 中的隔离临时 Git 仓库导出，不触碰主仓库索引和历史。
++
++按顺序恢复：
++
++1. `A2_structure.patch`
++2. `A2_draft.patch`
++3. `A2_audit.patch`
++4. 实际产生的 `A2_revisionN.patch`
++5. `A2_candidate.patch`
++
++PDF 与构建缓存不包含在补丁中；各阶段源码哈希在生成补丁时补记。
++
++## 已生成
++
++- 结构阶段源码树 SHA-256：`7D6716C90224199F21F0B17652404670E42F027B0AA0BA31B218B7AA5CAC2572`。
+diff --git a/main_A2.tex b/main_A2.tex
+new file mode 100644
+index 0000000..e0d42fb
+--- /dev/null
++++ b/main_A2.tex
+@@ -0,0 +1,24 @@
++\providecommand{\KnowledgeView}{all}
++\providecommand{\KnowledgeModuleLabel}{A2}
++\documentclass[11pt,a4paper]{article}
++\input{config/common_packages.tex}
++\input{config/common_typography.tex}
++\input{config/common_views.tex}
++\input{config/common_environments.tex}
++\input{config/landmark_base.tex}
++\input{config/landmark_A2.tex}
++
++\begin{document}
++\input{modules/A2/A2_shared.tex}
++\ifKnowledgeShowN
++  \input{modules/A2/A2_N.tex}
++\fi
++\ifKnowledgeShowS
++  \ifKnowledgeShowN\clearpage\fi
++  \input{modules/A2/A2_S.tex}
++\fi
++\ifKnowledgeShowR
++  \ifKnowledgeShowS\clearpage\fi
++  \input{modules/A2/A2_R.tex}
++\fi
++\end{document}
+diff --git a/modules/A2/A2_N.tex b/modules/A2/A2_N.tex
+new file mode 100644
+index 0000000..33b9279
+--- /dev/null
++++ b/modules/A2/A2_N.tex
+@@ -0,0 +1 @@
++% N-track draft is added after the structure checkpoint.
+diff --git a/modules/A2/A2_R.tex b/modules/A2/A2_R.tex
+new file mode 100644
+index 0000000..43c137e
+--- /dev/null
++++ b/modules/A2/A2_R.tex
+@@ -0,0 +1 @@
++% R-track draft is added after the structure checkpoint.
+diff --git a/modules/A2/A2_S.tex b/modules/A2/A2_S.tex
+new file mode 100644
+index 0000000..01987f5
+--- /dev/null
++++ b/modules/A2/A2_S.tex
+@@ -0,0 +1 @@
++% S-track draft is added after the structure checkpoint.
+diff --git a/modules/A2/A2_shared.tex b/modules/A2/A2_shared.tex
+new file mode 100644
+index 0000000..6f5bd22
+--- /dev/null
++++ b/modules/A2/A2_shared.tex
+@@ -0,0 +1,5 @@
++% Shared A2 declarations. Track content remains isolated in A2_N/S/R.tex.
++\newcommand{\ATwoTitle}{把微分转换成梯度向量需要什么结构}
++\newcommand{\ginner}[2]{g_G\!\left(#1,#2\right)}
++\newcommand{\gnorm}[1]{\left\lVert #1\right\rVert_G}
++\newcommand{\gdualnorm}[1]{\left\lVert #1\right\rVert_{G,*}}
+diff --git a/scripts/build_A2.ps1 b/scripts/build_A2.ps1
+new file mode 100644
+index 0000000..4a16aa5
+--- /dev/null
++++ b/scripts/build_A2.ps1
+@@ -0,0 +1,25 @@
++$ErrorActionPreference = 'Stop'
++
++$projectRoot = Split-Path -Parent $PSScriptRoot
++$outputDir = Join-Path $projectRoot 'output/pdf'
++New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
++
++Push-Location $projectRoot
++try {
++    foreach ($view in @('N', 'S', 'R', 'all')) {
++        $buildDir = Join-Path $projectRoot "build/A2/$view"
++        New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
++        & latexmk -xelatex -interaction=nonstopmode -halt-on-error `
++            -outdir="build/A2/$view" "views/A2_$view.tex"
++        if ($LASTEXITCODE -ne 0) {
++            throw "LaTeX build failed for A2 view $view."
++        }
++        $sourcePdf = Join-Path $buildDir "A2_$view.pdf"
++        $targetPdf = Join-Path $outputDir "A2_$view.pdf"
++        Copy-Item -LiteralPath $sourcePdf -Destination $targetPdf -Force
++        Write-Output "Built: $targetPdf"
++    }
++}
++finally {
++    Pop-Location
++}
+diff --git a/scripts/build_A2.sh b/scripts/build_A2.sh
+new file mode 100644
+index 0000000..2c74111
+--- /dev/null
++++ b/scripts/build_A2.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++mkdir -p "$ROOT/build/A2"
++mkdir -p "$ROOT/output/pdf"
++cd "$ROOT"
++
++for view in N S R all; do
++  mkdir -p "$ROOT/build/A2/$view"
++  latexmk -xelatex -interaction=nonstopmode -halt-on-error \
++    -outdir="build/A2/$view" "views/A2_${view}.tex"
++  cp "build/A2/$view/A2_${view}.pdf" "output/pdf/A2_${view}.pdf"
++  printf 'Built: %s\n' "$ROOT/output/pdf/A2_${view}.pdf"
++done
+diff --git a/views/A2_N.tex b/views/A2_N.tex
+new file mode 100644
+index 0000000..123bb75
+--- /dev/null
++++ b/views/A2_N.tex
+@@ -0,0 +1,3 @@
++\def\KnowledgeView{N}
++\def\KnowledgeModuleLabel{A2}
++\input{main_A2.tex}
+diff --git a/views/A2_R.tex b/views/A2_R.tex
+new file mode 100644
+index 0000000..8c7321a
+--- /dev/null
++++ b/views/A2_R.tex
+@@ -0,0 +1,3 @@
++\def\KnowledgeView{R}
++\def\KnowledgeModuleLabel{A2}
++\input{main_A2.tex}
+diff --git a/views/A2_S.tex b/views/A2_S.tex
+new file mode 100644
+index 0000000..78e37e7
+--- /dev/null
++++ b/views/A2_S.tex
+@@ -0,0 +1,3 @@
++\def\KnowledgeView{S}
++\def\KnowledgeModuleLabel{A2}
++\input{main_A2.tex}
+diff --git a/views/A2_all.tex b/views/A2_all.tex
+new file mode 100644
+index 0000000..6cc0a7f
+--- /dev/null
++++ b/views/A2_all.tex
+@@ -0,0 +1,3 @@
++\def\KnowledgeView{all}
++\def\KnowledgeModuleLabel{A2}
++\input{main_A2.tex}

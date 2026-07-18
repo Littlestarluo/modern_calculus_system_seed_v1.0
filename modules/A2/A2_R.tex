@@ -1,0 +1,55 @@
+\ifKnowledgeShowN
+  \subsection{R 轨：最小主动重建}
+\else
+  \subsection*{R 轨：最小主动重建}
+\fi
+
+\begin{rboxenv}[A2 最小通过]
+不看 N、S 轨，闭卷补回以下三项。三项都能完成，才表示已经区分微分、度量和梯度。
+
+\begin{enumerate}[label=\textbf{M\arabic*.}]
+  \item \textbf{恢复类型与信息关系。}
+  写出
+  \[
+    h\in X,
+    \qquad df_x\in X^*,
+    \qquad df_x[h]\in\R.
+  \]
+  解释为什么“$X$ 与 $X^*$ 没有天然识别”不等于“二者绝不可能同构”，并补全：
+  \[
+    \operatorname{grad}_g f(x)
+    \text{没有增加新的第一阶信息，而是}\ \underline{\hspace{35mm}}.
+  \]
+
+  \item \textbf{从协向量坐标重建梯度。}
+  先说明 $b$ 是 $df_x$ 在哪个基下的坐标，以及为什么在 $G$ 尚未给定时它还不是梯度。随后使用
+  \[
+    df_x[h]=b^{\mathsf T}h,
+    \qquad
+    g_G(v,h)=v^{\mathsf T}Gh,
+    \qquad G=G^{\mathsf T}\succ0.
+  \]
+  从
+  \[
+    b^{\mathsf T}h=v^{\mathsf T}Gh\qquad(\forall h)
+  \]
+  推出 $v=\underline{\hspace{18mm}}$。再对
+  \[
+    b=\begin{bmatrix}2\\4\end{bmatrix},
+    \qquad
+    G=I\quad\text{与}\quad G=\operatorname{diag}(1,4)
+  \]
+  分别算出代表向量，并说明保持不变的对象是什么。
+
+  \item \textbf{重建对偶范数和两个最陡方向。}
+  令 $w=\operatorname{grad}_g f(x)$。从
+  \[
+    df_x[h]=g(w,h)
+  \]
+  和 Cauchy--Schwarz 不等式出发，证明
+  \[
+    \norm{df_x}_{g,*}=\norm w_g.
+  \]
+  当 $w\ne0$ 时写出单位长度下的最陡上升与下降方向；当 $w=0$ 时说明为什么不存在唯一最陡方向。最后指出更换 $g$ 时，哪个约束集合随之改变。
+\end{enumerate}
+\end{rboxenv}

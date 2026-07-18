@@ -6,18 +6,24 @@ modules:
     status: active
     landmarks:
       - id: A1
-        title: "逐方向斜率为何不足以形成统一一阶模型"
-        status: draft
+        title: "把所有小扰动压进同一个一阶模型"
+        status: frozen
+        content_status: frozen
+        layout_status: frozen
         target_level: L3
         next_actions:
-          - "审计两组反例的数学正确性与最简性"
-          - "在可读性与紧凑度间完成 v0.3"
-          - "完成 TikZ 地标图与 LaTeX 版式原型"
-          - "补充 R 轨最小诊断"
+          - "仅在发现明确勘误时重开 A1；不得以风格偏好重新生成"
+          - "A2 已形成独立用户评审候选；A1 黄金样例继续保持零改动"
       - id: A2
-        title: "抽象一阶变化为何不是天然的梯度向量"
-        status: blocked_by_A1
+        title: "把微分转换成梯度向量需要什么结构"
+        status: candidate
+        spec: "landmarks/A2_SPEC.md"
+        spec_status: fulfilled
+        goal_scope: single_landmark
         target_level: L3
+        next_actions:
+          - "等待用户评审；不得自动冻结 A2"
+          - "A3 继续保持 planned，不得由本 Goal 启动"
       - id: A3
         title: "度量如何把微分转换为不同的梯度"
         status: planned

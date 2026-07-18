@@ -17,7 +17,27 @@
 ./scripts/build.sh
 ```
 
-输出：`build/main.pdf`。
+Windows PowerShell：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
+```
+
+同一 `modules/A1.tex` 通过 `views/` 中的轻量入口生成四种界面：`A1_v0.6.1_N.pdf`（阅读讲义）、`A1_v0.6.1_S.pdf`（抄写本）、`A1_v0.6.1_R.pdf`（重建页）和 `A1_v0.6.1_all.pdf`（合并版）。稳定交付物位于 `output/pdf/`；v0.3、v0.4 仅作为被否决的历史审计材料保留，v0.5 是内容基准候选，v0.6 是正式冻结前的结构候选。
+
+A2 使用同一公共排版层和独立视图入口。构建用户评审候选版：
+
+```bash
+./scripts/build_A2.sh
+```
+
+Windows PowerShell：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_A2.ps1
+```
+
+该命令生成 `A2_N.pdf`、`A2_S.pdf`、`A2_R.pdf` 与 `A2_all.pdf`，均位于 `output/pdf/`。
 
 ## 每次代理任务的读取顺序
 

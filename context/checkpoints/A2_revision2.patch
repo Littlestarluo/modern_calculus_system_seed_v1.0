@@ -1,0 +1,58 @@
+diff --git a/landmarks/A2_SPEC.md b/landmarks/A2_SPEC.md
+index 48a4d67..16cbef6 100644
+--- a/landmarks/A2_SPEC.md
++++ b/landmarks/A2_SPEC.md
+@@ -38,7 +38,7 @@ df_x[h]=g(\operatorname{grad}_g f(x),h),
+ \[
+ R_g(v):=g(v,\,\cdot).
+ \]
+-在主教学环境中记 $R_G(v):=g_G(v,\cdot)$。有限维中的范数等价性和线性映射自动连续保证 $R_G:X\to X^*$ 是线性同构。
++在主教学环境中记 $R_G(v):=g_G(v,\cdot)$。有限维中的范数等价性与线性泛函自动连续保证 $R_G(v)\in X^*$，且连续性口径没有歧义；$G\succ0$ 保证 $R_G$ 单射，再由 $\dim X=\dim X^*$ 得到满射，故 $R_G:X\to X^*$ 是线性同构。
+ 
+ ## 起点
+ 
+diff --git a/modules/A2/A2_S.tex b/modules/A2/A2_S.tex
+index dc730f2..4f85bc3 100644
+--- a/modules/A2/A2_S.tex
++++ b/modules/A2/A2_S.tex
+@@ -4,7 +4,7 @@
+   \subsection*{S 轨：从一阶线性泛函到梯度与最陡方向}
+ \fi
+ 
+-S 轨先在有限维实空间中完成全部构造和证明，再单独标明 Hilbert 空间推广所需的拓扑条件。
++S 轨先在有限维实空间中完成全部构造和证明，再单独标明无限维推广所需的完备性与连续性条件。
+ 
+ \begin{sflowenv}[S0　对象、类型与目标]
+ 固定
+@@ -68,24 +68,24 @@ b:=\begin{bmatrix}b_1\\\vdots\\b_n\end{bmatrix},
+ \qquad
+ df_x[h]=b^{\mathsf T}h,
+ \]
+-则 $b$ 尚不是梯度。设 $w\in X$ 是 $df_x$ 在 $g_G$ 下的代表，于是
++则 $b$ 尚不是梯度。设 $w\in X$ 是 $df_x$ 在 $g_G$ 下的代表，并记 $[w]_e$ 为它在标准基下的坐标列，于是
+ \begin{align*}
+ b^{\mathsf T}h
+ &=df_x[h]
+ =g_G(w,h)
+-=w^{\mathsf T}Gh
+-=(Gw)^{\mathsf T}h
++=[w]_e^{\mathsf T}Gh
++=(G[w]_e)^{\mathsf T}h
+ \qquad(\forall h),
+ \end{align*}
+ 故
+ \[
+-Gw=b,
++G[w]_e=b,
+ \qquad
+-w=G^{-1}b.
++[w]_e=G^{-1}b.
+ \]
+-若 $G=I$，则对所有 $b$ 都有 $w=b$。对某个固定 $b$，
++若 $G=I$，则对所有 $b$ 都有 $[w]_e=b$。对某个固定 $b$，
+ \[
+-w=b\quad\Longleftrightarrow\quad Gb=b,
++[w]_e=b\quad\Longleftrightarrow\quad Gb=b,
+ \]
+ 所以即使 $G\ne I$，两列坐标也可能在某个特定协向量上偶然相同。
+ \end{sflowenv}

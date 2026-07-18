@@ -1,0 +1,260 @@
+\ifKnowledgeShowN
+  \subsection{S 轨：从一阶线性泛函到梯度与最陡方向}
+\else
+  \subsection*{S 轨：从一阶线性泛函到梯度与最陡方向}
+\fi
+
+S 轨先在有限维实空间中完成全部构造和证明，再单独标明无限维推广所需的完备性与连续性条件。
+
+\begin{sflowenv}[S0　对象、类型与目标]
+固定
+\[
+X=\R^n\ (n\ge1),
+\qquad
+G=G^{\mathsf T}\succ0,
+\qquad
+g_G(u,h):=u^{\mathsf T}Gh,
+\qquad
+\norm h_G:=\sqrt{h^{\mathsf T}Gh}.
+\]
+记 $X^*$ 为 $X$ 的连续对偶。有限维中所有线性泛函都连续；$X^*$ 中这种作用于扰动并输出标量的线性泛函称为协向量。对 $df_x\in X^*$，目标是求唯一 $w\in X$，使
+\[
+df_x[h]=g_G(w,h)\qquad(\forall h\in X).
+\]
+$df_x$ 与 $w$ 类型不同；未给定 $G$ 时，$df_x=\nabla f(x)$ 类型不一致，$w$ 只有在 $G$ 给定后才被确定。
+\end{sflowenv}
+
+\begin{sflowenv}[S1　有限维 Riesz 映射是线性同构]
+定义
+\[
+R_G:X\to X^*,
+\qquad
+R_G(v)[h]:=g_G(v,h)=v^{\mathsf T}Gh.
+\]
+对 $a,c\in\R$ 与 $u,v,h\in X$，
+\[
+R_G(au+cv)[h]
+=(au+cv)^{\mathsf T}Gh
+=aR_G(u)[h]+cR_G(v)[h],
+\]
+故 $R_G$ 线性。若 $R_G(v)=0$，取 $h=v$，则
+\[
+0=R_G(v)[v]=v^{\mathsf T}Gv.
+\]
+由 $G\succ0$ 得 $v=0$，所以 $R_G$ 单射。
+
+任取 $\ell\in X^*$。设 $e_1,\ldots,e_n$ 为标准基，$e^1,\ldots,e^n$ 为满足 $e^i[e_j]=\delta^i_j$ 的对偶基。存在唯一坐标列 $b\in\R^n$，使
+\[
+\ell=\sum_{j=1}^n b_j e^j,
+\qquad
+\ell[h]=b^{\mathsf T}h\qquad(\forall h\in X).
+\]
+$b$ 是协向量 $\ell$ 在对偶基下的坐标，并不是预先存在的梯度向量。
+令 $v:=G^{-1}b$。由 $G^{\mathsf T}=G$，
+\[
+R_G(v)[h]
+=v^{\mathsf T}Gh
+=(G^{-1}b)^{\mathsf T}Gh
+=b^{\mathsf T}h
+=\ell[h].
+\]
+故 $R_G(v)=\ell$，所以 $R_G$ 满射。综上 $R_G$ 是线性同构。
+\end{sflowenv}
+
+\begin{sflowenv}[S2　从协向量坐标解出代表向量]
+若 $df_x$ 在对偶基下的坐标列为
+\[
+b:=\begin{bmatrix}b_1\\\vdots\\b_n\end{bmatrix},
+\qquad
+df_x[h]=b^{\mathsf T}h,
+\]
+则 $b$ 尚不是梯度。设 $w\in X$ 是 $df_x$ 在 $g_G$ 下的代表，并记 $[w]_e$ 为它在标准基下的坐标列，于是
+\begin{align*}
+b^{\mathsf T}h
+&=df_x[h]
+=g_G(w,h)
+=[w]_e^{\mathsf T}Gh
+=(G[w]_e)^{\mathsf T}h
+\qquad(\forall h),
+\end{align*}
+故
+\[
+G[w]_e=b,
+\qquad
+[w]_e=G^{-1}b.
+\]
+若 $G=I$，则对所有 $b$ 都有 $[w]_e=b$。对某个固定 $b$，
+\[
+[w]_e=b\quad\Longleftrightarrow\quad Gb=b,
+\]
+所以即使 $G\ne I$，两列坐标也可能在某个特定协向量上偶然相同。
+\end{sflowenv}
+
+\Needspace{12\baselineskip}
+\begin{sflowenv}[S3　固定例子：同一微分，两种梯度]
+令
+\[
+q(x,y)=x^2+2y^2,
+\qquad p=(1,1),
+\qquad h=(h_1,h_2).
+\]
+则
+\begin{align*}
+q(p+h)-q(p)
+&=2h_1+4h_2+h_1^2+2h_2^2,\\
+dq_p[h]&=2h_1+4h_2,
+&b&=\begin{bmatrix}2\\4\end{bmatrix}.
+\end{align*}
+标准内积下
+\[
+G=I,
+\qquad
+\operatorname{grad}_I q(p)=I^{-1}b
+=\begin{bmatrix}2\\4\end{bmatrix}.
+\]
+加权内积
+\[
+G=\begin{bmatrix}1&0\\0&4\end{bmatrix}
+\]
+下
+\[
+\operatorname{grad}_G q(p)
+=G^{-1}b
+=\begin{bmatrix}1&0\\0&1/4\end{bmatrix}
+ \begin{bmatrix}2\\4\end{bmatrix}
+=\begin{bmatrix}2\\1\end{bmatrix}.
+\]
+逐项核对：
+\[
+\begin{bmatrix}2&4\end{bmatrix}h
+=dq_p[h]
+=\begin{bmatrix}2&1\end{bmatrix}
+ \begin{bmatrix}1&0\\0&4\end{bmatrix}h.
+\]
+不变的是 $dq_p$；改变的是它在度量下的向量表示。
+\end{sflowenv}
+
+\begin{sflowenv}[S4　定义梯度，并确认没有新增信息]
+对 $df_x\in X^*$，定义
+\[
+\operatorname{grad}_G f(x):=R_G^{-1}(df_x).
+\]
+由 $R_G$ 为双射，存在唯一 $\operatorname{grad}_G f(x)\in X$ 满足
+\[
+df_x[h]
+=g_G(\operatorname{grad}_G f(x),h)
+\qquad(\forall h\in X).
+\]
+两个方向互相恢复：
+\[
+df_x=R_G(\operatorname{grad}_G f(x)),
+\qquad
+\operatorname{grad}_G f(x)=R_G^{-1}(df_x).
+\]
+所以梯度没有增加新的第一阶信息，只是同一 $df_x$ 在 $g_G$ 下的向量表示。
+\end{sflowenv}
+
+\begin{sflowenv}[S5　对偶范数等于梯度范数]
+令
+\[
+w:=\operatorname{grad}_G f(x),
+\qquad
+\norm{df_x}_{G,*}
+:=\sup_{\norm h_G=1}|df_x[h]|.
+\]
+由 Cauchy--Schwarz 不等式，若 $\norm h_G=1$，则
+\[
+|df_x[h]|
+=|g_G(w,h)|
+\le\norm w_G\norm h_G
+=\norm w_G.
+\]
+故 $\norm{df_x}_{G,*}\le\norm w_G$。
+
+若 $w\ne0$，取 $h=w/\norm w_G$，则 $\norm h_G=1$，且
+\[
+|df_x[h]|
+=\frac{g_G(w,w)}{\norm w_G}
+=\norm w_G.
+\]
+若 $w=0$，则 $df_x=R_G(0)=0$，两边均为零。因此 $R_G$ 在 $G$-范数与其诱导的对偶范数之间是等距同构，且
+\[
+\boxed{\norm{df_x}_{G,*}=\norm{\operatorname{grad}_G f(x)}_G}.
+\]
+\end{sflowenv}
+
+\begin{sflowenv}[S6　最陡上升、最陡下降与零微分]
+仍令 $w=\operatorname{grad}_G f(x)$。若 $w\ne0$，则对所有 $\norm h_G=1$，
+\[
+-\norm w_G\le g_G(w,h)=df_x[h]\le\norm w_G.
+\]
+分别取
+\[
+h_{\max}:=\frac{w}{\norm w_G},
+\qquad
+h_{\min}:=-\frac{w}{\norm w_G},
+\]
+得到
+\[
+\max_{\norm h_G=1}df_x[h]=\norm w_G,
+\qquad
+\min_{\norm h_G=1}df_x[h]=-\norm w_G.
+\]
+Cauchy--Schwarz 的等号成立时 $h=\lambda w$。再由 $\norm h_G=1$，
+\[
+|\lambda|=\frac1{\norm w_G}.
+\]
+最大值要求 $\lambda>0$，最小值要求 $\lambda<0$，因此分别唯一得到 $h_{\max}=w/\norm w_G$ 与 $h_{\min}=-w/\norm w_G$。
+
+若 $w=0$，则
+\[
+df_x[h]=g_G(0,h)=0\qquad(\forall h),
+\]
+所以全部 $G$-单位方向同时取得最大值和最小值 $0$，不存在唯一最陡方向。
+\end{sflowenv}
+
+\begin{sflowenv}[S7　固定例子的两种单位球与最陡方向]
+\begin{align*}
+G=I:\quad
+&w_I=\begin{bmatrix}2\\4\end{bmatrix},
+&&\norm{w_I}_I=2\sqrt5,
+&&h_{\max}^{I}=\frac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix};\\
+G=\operatorname{diag}(1,4):\quad
+&w_G=\begin{bmatrix}2\\1\end{bmatrix},
+&&\norm{w_G}_G=2\sqrt2,
+&&h_{\max}^{G}=\begin{bmatrix}1/\sqrt2\\1/(2\sqrt2)\end{bmatrix}.
+\end{align*}
+相应的单位约束为
+\[
+h_1^2+h_2^2=1,
+\qquad
+h_1^2+4h_2^2=1.
+\]
+一般地，梯度表示与最陡问题的约束集合依赖 $G$；在本例中，两组计算确认最陡方向和最大一阶变化都确实改变。
+\end{sflowenv}
+
+\enlargethispage{3\baselineskip}
+\begin{sflowenv}[S8　无限维时按哪个范数判断连续性]
+若一个实内积空间在内积范数下完备，就称为实 Hilbert 空间。设 $(X,g)$ 是这样的空间，且 $X^*$ 表示相对于
+$\norm x_g:=\sqrt{g(x,x)}$ 的连续对偶，则 Riesz 表示定理断言
+\[
+R_g:X\to X^*,
+\qquad
+R_g(v):=g(v,\cdot)
+\]
+是等距线性同构，故每个 $df_x\in X^*$ 都有唯一代表
+$\operatorname{grad}_g f(x)=R_g^{-1}(df_x)$。本节完整证明的是有限维版本；无限维结论依赖 Riesz 表示定理。
+
+一般赋范空间或非完备内积空间中，不保证 $R_g$ 满射。若另选内积的范数与原范数不兼容，$g(v,\cdot)$ 还可能不属于原范数定义的连续对偶；两种拓扑下的 $X^*$ 不得混用。
+\end{sflowenv}
+
+\begin{sflowenv}[S9　结构接口，不作概念等同]
+在有限维坐标中，若 $df_x$ 的对偶坐标为 $b$，则
+\[
+\operatorname{grad}_G f(x)=G^{-1}b.
+\]
+当统计模型给出的 Fisher 信息矩阵在所讨论点正定、可逆，并作为度量矩阵时，这一转换给出自然梯度；用 $G^{-1}$ 修正数值尺度时，它与预条件梯度共享代数形式。具体含义仍由 $G$ 的来源决定，因此
+\[
+\boxed{\text{共享 }G^{-1}b\text{ 的形式}\ \ne\ \text{概念无条件等同}.}
+\]
+\end{sflowenv}

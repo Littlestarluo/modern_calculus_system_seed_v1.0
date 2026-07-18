@@ -1,0 +1,106 @@
+% Universal seven-cell knowledge label.
+% Fixed spatial grammar:
+%   upper left/middle/right = three successive levels of knowledge;
+%   centre                  = the landmark result;
+%   lower left/middle/right = input / acting object / output.
+% The two upper edge labels state what must be added between levels.
+% Solid upper arrows mean logical strengthening; the lower arrow is evaluation.
+\newcommand{\KnowledgeLandmarkBadge}{}
+
+\newcommand{\KnowledgeLandmark}[9]{%
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+  \def\W{162}
+  \def\A{54}
+  \def\B{108}
+  \def\Yone{17}
+  \def\Ytwo{44}
+  \def\Ytop{61}
+
+  \fill[pale] (0,\Yone) rectangle (\W,\Ytwo);
+  \draw[very thick,draw=ink,rounded corners=1.4mm]
+    (0,0) rectangle (\W,\Ytop);
+  \draw[thick,draw=ink] (0,\Yone) -- (\W,\Yone);
+  \draw[thick,draw=ink] (0,\Ytwo) -- (\W,\Ytwo);
+  \draw[draw=rulegray] (\A,0) -- (\A,\Yone);
+  \draw[draw=rulegray] (\B,0) -- (\B,\Yone);
+  \draw[draw=rulegray] (\A,\Ytwo) -- (\A,\Ytop);
+  \draw[draw=rulegray] (\B,\Ytwo) -- (\B,\Ytop);
+
+  % Upper row: conditions that strengthen one level into the next.
+  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
+    (49,52.5) -- (59,52.5)
+    node[midway,above=0.6mm,fill=white,inner sep=0.5mm,
+         font=\scriptsize] {#2};
+  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
+    (103,52.5) -- (113,52.5)
+    node[midway,above=0.6mm,fill=white,inner sep=0.5mm,
+         font=\scriptsize] {#4};
+
+  \node[align=center,text=ink,text width=42mm] at (25,52.5) {#1};
+  \node[align=center,text=ink,text width=42mm] at (81,52.5) {#3};
+  \node[align=center,text=ink,text width=42mm] at (137,52.5) {#5};
+
+  % Centre: the result; uniqueness or another local guarantee is a badge.
+  \node[align=center,text=ink,font=\large\bfseries,text width=150mm]
+    at (81,30.5) {#6};
+  \node[draw=ink,rounded corners=0.7mm,fill=white,inner xsep=1.5mm,
+        inner ysep=0.6mm,font=\scriptsize,anchor=north east]
+    at (159,42) {\KnowledgeLandmarkBadge};
+
+  % Lower row: one input is acted on by the already determined operator.
+  \draw[-{Stealth[length=2.1mm]},semithick,draw=midgray]
+    (45,8.5) -- (117,8.5);
+  \node[align=center,text=ink,text width=42mm] at (25,8.5) {#7};
+  \node[align=center,text=ink,text width=46mm,fill=white,inner sep=1.2mm]
+    at (81,8.5) {#8};
+  \node[align=center,text=ink,text width=42mm] at (137,8.5) {#9};
+\end{tikzpicture}
+\end{center}%
+}
+
+% Seven-cell variant for a type conversion landmark.
+% Upper row = source type / chosen identification / represented type.
+% Lower row = input / actual evaluation / scalar output.
+\newcommand{\KnowledgeTransformLandmark}[8]{%
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small]
+  \def\W{162}
+  \def\A{54}
+  \def\B{108}
+  \def\Yone{17}
+  \def\Ytwo{44}
+  \def\Ytop{61}
+
+  \fill[pale] (0,\Yone) rectangle (\W,\Ytwo);
+  \draw[very thick,draw=ink,rounded corners=1.4mm]
+    (0,0) rectangle (\W,\Ytop);
+  \draw[thick,draw=ink] (0,\Yone) -- (\W,\Yone);
+  \draw[thick,draw=ink] (0,\Ytwo) -- (\W,\Ytwo);
+  \draw[draw=rulegray] (\A,0) -- (\A,\Yone);
+  \draw[draw=rulegray] (\B,0) -- (\B,\Yone);
+  \draw[draw=rulegray] (\A,\Ytwo) -- (\A,\Ytop);
+  \draw[draw=rulegray] (\B,\Ytwo) -- (\B,\Ytop);
+
+  \draw[-{Stealth[length=2.1mm]},semithick,draw=ink]
+    (46,52.5) -- (116,52.5);
+  \node[align=center,text=ink,text width=42mm] at (25,52.5) {#1};
+  \node[align=center,text=ink,text width=46mm,fill=white,inner sep=1.2mm]
+    at (81,52.5) {#2};
+  \node[align=center,text=ink,text width=42mm] at (137,52.5) {#3};
+
+  \node[align=center,text=ink,font=\large\bfseries,text width=150mm]
+    at (81,30.5) {#4};
+  \node[draw=ink,rounded corners=0.7mm,fill=white,inner xsep=1.5mm,
+        inner ysep=0.6mm,font=\scriptsize,anchor=north east,align=center]
+    at (159,42) {#5};
+
+  \draw[-{Stealth[length=2.1mm]},semithick,draw=midgray]
+    (45,8.5) -- (117,8.5);
+  \node[align=center,text=ink,text width=42mm] at (25,8.5) {#6};
+  \node[align=center,text=ink,text width=54mm,fill=white,inner sep=1.2mm]
+    at (81,8.5) {#7};
+  \node[align=center,text=ink,text width=42mm] at (137,8.5) {#8};
+\end{tikzpicture}
+\end{center}%
+}

@@ -1,0 +1,36 @@
+% Generic N/S/R/all view selector. The entry point supplies
+% \KnowledgeModuleLabel and \KnowledgeView before loading this file.
+\newif\ifKnowledgeShowN
+\newif\ifKnowledgeShowS
+\newif\ifKnowledgeShowR
+\newcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 合并版}
+
+\ifdefstring{\KnowledgeView}{N}{%
+  \KnowledgeShowNtrue
+  \renewcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 阅读讲义}%
+}{}
+\ifdefstring{\KnowledgeView}{S}{%
+  \KnowledgeShowStrue
+  \renewcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 抄写本}%
+}{}
+\ifdefstring{\KnowledgeView}{R}{%
+  \KnowledgeShowRtrue
+  \renewcommand{\KnowledgeViewLabel}{\KnowledgeModuleLabel\ · 重建页}%
+}{}
+\ifdefstring{\KnowledgeView}{all}{%
+  \KnowledgeShowNtrue
+  \KnowledgeShowStrue
+  \KnowledgeShowRtrue
+}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{个人现代数学知识系统}
+\fancyhead[R]{\KnowledgeViewLabel}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{个人现代数学知识系统}
+  \fancyhead[R]{\KnowledgeViewLabel}
+  \fancyfoot[C]{\thepage}
+}

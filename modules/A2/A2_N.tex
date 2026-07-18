@@ -1,0 +1,193 @@
+\begingroup
+\linespread{1.10}\selectfont
+
+\section{\ATwoTitle}
+
+\ATwoLandmark
+
+\subsection{N 轨：同一份一阶测量怎样得到向量表示}
+
+\subsubsection{微分已经能测量变化，但它还不是方向}
+
+上一地标留下的标量值接口是
+\[
+  df_x\in X^*,
+  \qquad
+  h\in X\longmapsto df_x[h]\in\R.
+\]
+给定一个扰动 $h$，$df_x[h]$ 已经回答了沿 $h$ 的一阶变化。若现在要反过来选择一个方向，例如在所有单位扰动中寻找一阶增长最快的方向，就需要一个能与 $h$ 比较方向和长度的原空间向量。这里缺少的不是另一种导数，而是把线性泛函表示成向量所需的结构。
+
+沿用
+\[
+  q(x,y)=x^2+2y^2,
+  \qquad p=(1,1).
+\]
+对 $h=(h_1,h_2)$，一阶变化为
+\[
+  dq_p[h]=2h_1+4h_2.
+\]
+在标准基 $e_1,e_2$ 及其对偶基 $e^1,e^2$（即 $e^i[e_j]=\delta^i_j$）下，这个泛函写成
+\[
+  dq_p=2e^1+4e^2,
+  \qquad
+  b:=\begin{bmatrix}2\\4\end{bmatrix},
+  \qquad
+  dq_p[h]=b^{\mathsf T}h.
+\]
+$b$ 首先记录的是泛函 $dq_p$ 在对偶基下的坐标。把同一列数字直接写成向量 $2e_1+4e_2$，已经暗中使用了标准内积对向量与协向量的识别。坐标列相同，不等于对象的类型相同。
+
+这一区分不妨碍二者同构。有限维中 $X$ 与 $X^*$ 维数相同，当然可以建立许多线性同构；关键是 $df_x$ 本身没有指定其中哪一个。因此应说：$X$ 与 $X^*$ 是不同类型，没有附加结构时不存在天然识别。$X^*$ 中这种作用于扰动并输出标量的线性泛函，称为\textbf{协向量}。
+
+\subsubsection{选择内积以后，代表向量由一个方程确定}
+
+在 $X=\R^n$ 上选取
+\[
+  g_G(u,h):=u^{\mathsf T}Gh,
+  \qquad G=G^{\mathsf T}\succ0.
+\]
+这个内积同时规定长度 $\norm h_G:=\sqrt{h^{\mathsf T}Gh}$ 和单位球。
+
+现在寻找一个向量 $w_G\in X$，要求它通过这个内积恢复原来的每一次测量：
+\[
+  dq_p[h]=g_G(w_G,h)
+  \qquad(\forall h\in\R^2).
+\]
+代入坐标式得到
+\[
+  b^{\mathsf T}h=w_G^{\mathsf T}Gh
+  \qquad(\forall h).
+\]
+因为 $G$ 对称，等式对所有 $h$ 成立当且仅当
+\[
+  Gw_G=b,
+  \qquad
+  w_G=G^{-1}b.
+\]
+正定性保证 $G$ 可逆，所以代表向量存在且唯一。
+
+标准内积对应 $G=I$：
+\[
+  w_I=I^{-1}b=
+  \begin{bmatrix}2\\4\end{bmatrix},
+  \qquad
+  dq_p[h]=w_I^{\mathsf T}h.
+\]
+若改用
+\[
+  G=\begin{bmatrix}1&0\\0&4\end{bmatrix},
+\]
+则
+\[
+  w_G=G^{-1}b
+  =\begin{bmatrix}1&0\\0&1/4\end{bmatrix}
+   \begin{bmatrix}2\\4\end{bmatrix}
+  =\begin{bmatrix}2\\1\end{bmatrix}.
+\]
+两次计算都恢复同一个泛函：
+\[
+  g_I\!\left(\begin{bmatrix}2\\4\end{bmatrix},h\right)
+  =2h_1+4h_2
+  =g_G\!\left(\begin{bmatrix}2\\1\end{bmatrix},h\right).
+\]
+加权内积把第二坐标对\emph{平方长度}的贡献放大了四倍；沿 $e_2$ 的长度则由 $|t|$ 变为 $2|t|$。因此同样的线性测量只需较小的第二坐标分量来表示。改变的是代表向量，不变的是线性泛函 $dq_p$。
+
+前面的方程已经完成了所需构造。现在把它回收成标准名称。
+
+\begin{definitionnote}[Riesz 映射与梯度]
+在有限维实内积空间 $(X,g_G)$ 中，定义
+\[
+  R_G:X\to X^*,
+  \qquad
+  R_G(v):=g_G(v,\cdot).
+\]
+它是线性同构。对 $df_x\in X^*$，唯一满足
+\[
+  df_x[h]=g_G(w,h)\qquad(\forall h\in X)
+\]
+的 $w$ 记作
+\[
+  \operatorname{grad}_G f(x):=R_G^{-1}(df_x),
+\]
+称为 $f$ 在度量 $g_G$ 下的梯度。
+\end{definitionnote}
+
+因此
+\[
+  \boxed{
+  \operatorname{grad}_G f(x)\text{ 没有增加新的第一阶信息；它只是 }
+  df_x\text{ 在 }g_G\text{ 下的向量表示。}}
+\]
+
+\subsubsection{为什么这个代表向量给出最陡方向}
+
+令
+\[
+  w:=\operatorname{grad}_G f(x),
+  \qquad df_x[h]=g_G(w,h).
+\]
+由 Cauchy--Schwarz 不等式，
+\[
+  |df_x[h]|=|g_G(w,h)|
+  \le\norm w_G\norm h_G.
+\]
+这先给出 $df_x$ 相对于 $G$-单位球的对偶范数：
+\[
+  \norm{df_x}_{G,*}
+  :=\sup_{\norm h_G=1}|df_x[h]|.
+\]
+若 $w\ne0$，取 $h=w/\norm w_G$ 就达到上界；若 $w=0$，两边都为零。因此
+\[
+  \boxed{\norm{df_x}_{G,*}=\norm{\operatorname{grad}_G f(x)}_G}.
+\]
+
+当 $w\ne0$ 时，不加绝对值便得到一对方向：
+\[
+  \max_{\norm h_G=1}df_x[h]=\norm w_G,
+  \qquad
+  h_{\max}=\frac{w}{\norm w_G},
+\]
+\[
+  \min_{\norm h_G=1}df_x[h]=-\norm w_G,
+  \qquad
+  h_{\min}=-\frac{w}{\norm w_G}.
+\]
+它们分别是 $G$-单位长度下的一阶最陡上升与最陡下降方向。若 $w=0$，则 $df_x[h]=0$ 对所有 $h$ 成立；每个单位方向都同时取得最大值和最小值 $0$，不存在唯一最陡方向。
+
+对固定例子，标准内积给出
+\[
+  w_I=\begin{bmatrix}2\\4\end{bmatrix},
+  \quad
+  \norm{w_I}_I=2\sqrt5,
+  \quad
+  h_{\max}^{I}=\frac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix};
+\]
+加权内积给出
+\[
+  w_G=\begin{bmatrix}2\\1\end{bmatrix},
+  \quad
+  \norm{w_G}_G=2\sqrt2,
+  \quad
+  h_{\max}^{G}=\begin{bmatrix}1/\sqrt2\\1/(2\sqrt2)\end{bmatrix}.
+\]
+一般地，单位约束 $\{h:\norm h_G=1\}$ 和梯度表示都依赖 $G$，所以最陡问题本身依赖所选度量；在这个固定例子中，上面的数值进一步确认代表向量、最陡方向和最大一阶变化都确实改变。这不是梯度记号造成的差别，而是表示规则与长度约束已经改变。
+
+\subsubsection{无限维时必须说明连续性按哪个范数判断}
+
+有限维中所有范数等价，线性泛函自动连续，因此前面的 $R_G:X\to X^*$ 没有连续性歧义。无限维中不能沿用这一步而不检查条件。
+
+下面只界定推广边界，不另作一套主证明。若一个实内积空间在内积范数下完备，就称为\textbf{实 Hilbert 空间}。设 $(X,g)$ 是这样的空间，并且 $X^*$ 明确表示相对于
+\[
+  \norm x_g:=\sqrt{g(x,x)}
+\]
+的连续对偶，那么 Riesz 表示定理保证
+\[
+  R_g:X\to X^*,
+  \qquad R_g(v)=g(v,\cdot)
+\]
+是等距线性同构。完备性以及“连续对偶相对于哪一个范数”，都是该断言不可省略的前提。
+
+一般赋范空间或非完备内积空间中，$R_g$ 不保证满射。若在一个无限维赋范空间上另选内积，而内积范数与原范数不兼容，那么 $g(v,\cdot)$ 甚至未必属于原范数所定义的连续对偶。此时不能把两个不同拓扑下的 $X^*$ 写成同一个对象。
+
+最后只保留一个应用接口。任意正定矩阵 $G$ 都给出坐标形式 $G^{-1}b$。当统计模型给出的 Fisher 信息矩阵在所讨论点正定、可逆，并被用作度量矩阵时，这一度量—对偶转换给出自然梯度；当 $G^{-1}$ 用于数值尺度修正时，它与预条件梯度呈现相同的代数形式。共享 $G^{-1}b$ 的形式并不使这些概念无条件相同，具体含义仍由 $G$ 的来源决定。
+
+\endgroup

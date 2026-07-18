@@ -1,50 +1,644 @@
-\section{从逐方向斜率到统一一阶模型}
+\ifAOneShowN
+\section{把所有小扰动压进同一个一阶模型}
+
 \AOneLandmark
 
-\subsection{终点先行：导数是局部线性模型}
-\begin{narrativebox}
-一元导数最重要的表达不是孤立的极限值，而是
+\subsection{N 轨：从线上的斜率走到邻域中的模型}
+
+\subsubsection{统一模型的目标与正例}
+
+给定点 $x$ 和一个很小的扰动 $h$，我们希望用比原函数简单得多的对象预测函数增量。理想的一阶公式是
 \[
+  F(x+h)-F(x)=Ah+r(h),
+  \qquad
+  \frac{\norm{r(h)}_Y}{\norm h_X}\longrightarrow0.
+\]
+ $Ah$ 是保留下来的一阶主项；$r(h)$ 可以不为零，但与扰动尺度 $\norm h_X$ 相比必须趋于零。这样，$h$ 的方向和大小无论怎样一起变化，同一个 $A$ 都能给出一阶预测。
+
+一元导数早已具有这个形式。若 $f'(x)$ 存在，令
+\[
+  r(h):=f(x+h)-f(x)-f'(x)h,
+\]
+则导数定义等价于
+\[
+  \frac{|r(h)|}{|h|}\longrightarrow0,
+  \qquad
   f(x+h)=f(x)+f'(x)h+o(|h|).
 \]
-它说明函数的真实增量可以拆成一个关于扰动 $h$ 的线性主项与一个相对 $|h|$ 可忽略的余项。在一维中，每个线性映射 $\mathbb R\to\mathbb R$ 都等同于“乘以一个数”，所以我们习惯把整个映射 $h\mapsto f'(x)h$ 压缩成数字 $f'(x)$；多维和无限维中必须恢复这个被隐藏的线性映射。
-\end{narrativebox}
-
-\subsection{三个强度：逐方向、线性一致、统一余项}
-暂不公布标准名称，只比较
+以 $f(x)=x^2$ 为例，
 \begin{align*}
-\mathrm{(D)}\;&:\quad \forall v\in X,\quad D_vF(x):=\lim_{t\to0}\frac{F(x+tv)-F(x)}{t}\ \exists,\\
-\mathrm{(G)}\;&:\quad \exists A\in\mathcal L(X,Y),\quad \forall v\in X,\quad D_vF(x)=Av,\\
-\mathrm{(F)}\;&:\quad \exists A\in\mathcal L(X,Y),\quad
-\lim_{h\to0}\frac{\lVert F(x+h)-F(x)-Ah\rVert_Y}{\lVert h\rVert_X}=0.
+  f(x+h)-f(x)
+  &=(x+h)^2-x^2
+    =\underbrace{2xh}_{\text{一阶主项}}
+     +\underbrace{h^2}_{\text{余项}},\\
+  \frac{|h^2|}{|h|}&=|h|\longrightarrow0.
 \end{align*}
-性质 $\mathrm{(D)}$ 只沿每条固定直线分别观察；$\mathrm{(G)}$ 要求这些斜率能由同一个连续线性映射表示；$\mathrm{(F)}$ 进一步要求该映射统一控制所有趋近方式。因而预期
+完整的一阶对象是映射 $h\mapsto2xh$。在一维中，每个线性映射 $\R\to\R$ 都是乘以一个数，所以它可以被压缩成 $f'(x)$；多维中不能再省掉这个映射。
+
+二维的正向例子把这一点写得更清楚。令 $q(x,y)=x^2+2y^2$，在 $p=(a,b)$ 处加入 $h=(u,v)$：
+\begin{align*}
+  q(p+h)-q(p)
+  &=2au+4bv+u^2+2v^2,\\
+  A_p(h)&:=2au+4bv,\\
+  \frac{|q(p+h)-q(p)-A_p(h)|}{\norm h_2}
+  &=\frac{|u^2+2v^2|}{\sqrt{u^2+v^2}}
+    \le2\norm h_2\longrightarrow0.
+\end{align*}
+这里的 $A_p$ 一次接收任意 $h=(u,v)$。接下来要判断的是：只知道每条直线上的斜率，能否得到这样的 $A_p$。
+
+以下固定赋范空间 $X,Y$、开集 $U\subseteq X$、映射 $F:U\to Y$ 和点 $x\in U$。开集条件保证 $t$ 与 $h$ 足够小时，$x+tv$ 和 $x+h$ 仍在定义域内。固定 $v\in X$，沿直线 $t\mapsto x+tv$ 得到一元差商
+\[
+  D_vF(x):=\lim_{\substack{t\to0\\t\ne0}}
+  \frac{F(x+tv)-F(x)}{t}.
+\]
+若每个固定方向的极限都存在，临时记作性质 $\mathrm{(D)}$。这给出一族数值或向量
+\[
+  \{D_vF(x):v\in X\},
+\]
+但一族答案还不一定是一个能够接收任意扰动的线性模型。第一处断裂发生在线性叠加，第二处断裂发生在对整个邻域的误差控制。
+
+\subsubsection{两处断裂}
+
+\paragraph{断裂一：三个方向已经否定线性模型。}
+
+定义 $f:\R^2\to\R$：
+\[
+  f(x,y):=
+  \begin{cases}
+    \dfrac{x^3}{x^2+y^2},&(x,y)\ne(0,0),\\[1.5mm]
+    0,&(x,y)=(0,0).
+  \end{cases}
+\]
+它在原点连续，因为
+\[
+  |f(x,y)|
+  =\frac{|x|^3}{x^2+y^2}
+  \le |x|\le\sqrt{x^2+y^2}\longrightarrow0.
+\]
+对非零方向 $v=(a,b)$，沿直线 $(x,y)=t(a,b)$ 计算：
+\begin{align*}
+  f(ta,tb)&=t\frac{a^3}{a^2+b^2},\\
+  D_vf(0)&=\lim_{t\to0}\frac{f(ta,tb)}{t}
+           =\frac{a^3}{a^2+b^2}.
+\end{align*}
+所以所有方向导数都存在。只取
+\[
+  e_1=(1,0),\qquad e_2=(0,1),\qquad e_1+e_2=(1,1),
+\]
+便得到
+\[
+  D_{e_1}f(0)=1,
+  \qquad D_{e_2}f(0)=0,
+  \qquad D_{e_1+e_2}f(0)=\frac12.
+\]
+若存在一个线性映射 $A:\R^2\to\R$ 表示这些斜率，那么它没有选择余地：
+\[
+  A(e_1+e_2)=Ae_1+Ae_2=1+0=1.
+\]
+实际方向导数却是 $1/2$，因此这样的 $A$ 不存在。
+
+线性要求的作用也由这个等式直接说明。输入扰动从 $e_1,e_2$ 合成 $e_1+e_2$ 时，同一个一阶模型必须把两份一阶预测相加；若做不到，沿不同直线算出的斜率只能逐条使用，不能预测合成扰动。于是，在 $\mathrm{(D)}$ 之上还要增加
+\[
+  \exists A\in\mathcal L(X,Y),\qquad
+  D_vF(x)=Av\quad(\forall v\in X).
+\]
+把这一层临时记作 $\mathrm{(G)}$。刚才的三个方向已经证明
+\[
+  \mathrm{(D)}\nRightarrow\mathrm{(G)}.
+\]
+
+\paragraph{断裂二：每条直线都平，曲线仍留下同阶误差。}
+
+定义 $g:\R^2\to\R$：
+\[
+  g(x,y):=
+  \begin{cases}
+    \dfrac{x^4y}{x^6+y^2},&(x,y)\ne(0,0),\\[1.5mm]
+    0,&(x,y)=(0,0).
+  \end{cases}
+\]
+由 $2|x^3y|\le x^6+y^2$，
+\[
+  |g(x,y)|
+  =|x|\frac{|x^3y|}{x^6+y^2}
+  \le\frac{|x|}{2}
+  \le\frac12\norm{(x,y)}_2\longrightarrow0,
+\]
+所以这一次失败也不是由不连续造成的。
+
+固定 $v=(a,b)$。若 $b\ne0$，则
+\[
+  \frac{g(ta,tb)-g(0)}{t}
+  =\frac{t^2a^4b}{t^4a^6+b^2}\longrightarrow0;
+\]
+若 $b=0$，差商恒为零。因此
+\[
+  D_vg(0)=0\qquad(\forall v\in\R^2).
+\]
+这一次全部方向导数确实由同一个连续线性映射 $A=0$ 表示，$g$ 通过了 $\mathrm{(G)}$。
+
+但直线测试固定了 $v$。沿
+\[
+  h_s=(s,s^3)=s(1,s^2)\longrightarrow0
+\]
+趋近时，方向 $(1,s^2)$ 随 $s$ 改变，并不固定在某一条直线上。直接计算
+\begin{align*}
+  g(h_s)&=\frac{s^7}{s^6+s^6}=\frac{s}{2},\\
+  \norm{h_s}_2&=|s|\sqrt{1+s^4},\\
+  \frac{|g(h_s)-g(0)-Ah_s|}{\norm{h_s}_2}
+  &=\frac{1}{2\sqrt{1+s^4}}\longrightarrow\frac12.
+\end{align*}
+误差没有降到比 $\norm{h_s}_2$ 更小的量级。
+
+也不能另选非零模型 $B$ 绕过这条曲线：若统一一阶式对 $B$ 成立，则代入 $h=tv$ 必有
+\[
+  D_vg(0)=Bv=0\quad(\forall v),
+  \qquad\Longrightarrow\qquad B=0;
+\]
+而 $B=0$ 已被路径 $h_s$ 否定。于是 $\mathrm{(G)}$ 仍不足够。
+
+真正需要的是：同一个 $A$ 对任意 $h\to0$ 都满足
+\[
+  \frac{\norm{F(x+h)-F(x)-Ah}_Y}{\norm h_X}\longrightarrow0.
+\]
+把这一层临时记作 $\mathrm{(F)}$。对给定的 $A\in\mathcal L(X,Y)$，定义
+\[
+  Q_A(h):=
+  \begin{cases}
+  \dfrac{\norm{F(x+h)-F(x)-Ah}_Y}{\norm h_X},&h\ne0,\\[1mm]
+  0,&h=0.
+  \end{cases}
+\]
+两种检查的量词差别便完整写成
+\[
+  \boxed{
+  \forall v\in X,\quad \lim_{t\to0}Q_A(tv)=0
+  \quad\centernot\Longrightarrow\quad
+  \lim_{h\to0}Q_A(h)=0 }.
+\]
+第二个反例证明
+\[
+  \mathrm{(G)}\nRightarrow\mathrm{(F)}.
+\]
+
+\subsubsection{正式化与保证}
+
+前面的计算已经分别用到了逐线极限、线性表示和统一余项。把它们集中记下，便于后续证明和检索。
+
+\begin{definitionnote}[三层一阶信息]
+设 $X,Y$ 为赋范空间，$U\subseteq X$ 开，$F:U\to Y$，$x\in U$。
+\begin{align*}
+\mathrm{(D)}\quad
+&\forall v\in X,\quad
+  D_vF(x):=\lim_{\substack{t\to0\\t\ne0}}
+  \frac{F(x+tv)-F(x)}{t}\ \text{在 $Y$ 中存在};\\[1mm]
+\mathrm{(G)}\quad
+&\exists A\in\mathcal L(X,Y),\quad
+  \forall v\in X,\quad D_vF(x)=Av;\\[1mm]
+\mathrm{(F)}\quad
+&\exists A\in\mathcal L(X,Y),\quad
+  \lim_{\substack{h\to0\\h\ne0}}
+  \frac{\norm{F(x+h)-F(x)-Ah}_Y}{\norm h_X}=0.
+\end{align*}
+$\mathrm{(D)}$ 表示所有方向导数存在。本节采用如下约定：若 $\mathrm{(G)}$ 成立，则称 $F$ 在 $x$ 处 \textbf{G\^ateaux 可微}，并要求表示映射 $A$ 连续线性；若 $\mathrm{(F)}$ 成立，则称 $F$ 在 $x$ 处 \textbf{Fr\'echet 可微}。$\mathrm{(F)}$ 中的 $A$ 将由下文证明唯一，并记为 $DF(x)$。
+\end{definitionnote}
+
+有些文献把 G\^ateaux 导数只用于方向极限，有些只要求方向映射线性。这里采用 $A\in\mathcal L(X,Y)$ 的口径；阅读其他文献时应先核对定义。若记
+\[
+  r_A(h):=F(x+h)-F(x)-Ah,
+\]
+则 $\mathrm{(F)}$ 的三种常用写法是
+\[
+  \frac{\norm{r_A(h)}_Y}{\norm h_X}\to0,
+  \qquad
+  r_A(h)=o(\norm h_X),
+  \qquad
+  F(x+h)=F(x)+Ah+o(\norm h_X).
+\]
+
+把 $A$ 限定为连续线性映射有两层作用。线性保证扰动相加、缩放时，一阶预测也按同样规则相加、缩放；连续性给出有限的算子范数
+\[
+  \opnorm A:=\sup_{\norm h_X\le1}\norm{Ah}_Y<\infty,
+  \qquad
+  \norm{Ah}_Y\le\opnorm A\norm h_X,
+\]
+从而小扰动不会被主项放大成失控的输出。在有限维赋范空间中，线性映射自动连续；在无限维空间中不能省略这个条件。
+
+\paragraph{统一余项给出的保证。}
+
+先固定 $v$，在 $\mathrm{(F)}$ 中令 $h=tv$：
+\begin{align*}
+  \frac{F(x+tv)-F(x)}{t}
+  &=Av+\frac{r_A(tv)}{t},\\
+  \norm{\frac{r_A(tv)}{t}}_Y
+  &=\norm v_X\frac{\norm{r_A(tv)}_Y}{\norm{tv}_X}
+    \longrightarrow0.
+\end{align*}
+所以 $D_vF(x)=Av$。由此得到正确的蕴含方向
+\[
+  \boxed{\mathrm{(F)}\Longrightarrow\mathrm{(G)}\Longrightarrow\mathrm{(D)}};
+\]
+两个反例则分别否定两个逆命题。
+
+统一模型还是唯一的。若 $A,B$ 都给出统一余项，固定非零 $v$ 并把两份近似在 $h=tv$ 处相减，可得
+\[
+  \frac{\norm{(A-B)v}_Y}{\norm v_X}
+  \le
+  \frac{\norm{r_A(tv)}_Y}{\norm{tv}_X}
+  +\frac{\norm{r_B(tv)}_Y}{\norm{tv}_X}
+  \longrightarrow0.
+\]
+左端与 $t$ 无关，因此 $(A-B)v=0$；任意 $v$ 都如此，故 $A=B$。这使记号 $DF(x)$ 不会产生歧义。
+
+最后，$DF(x)$ 连续线性，所以 $\norm{DF(x)[h]}_Y\le\opnorm{DF(x)}\norm h_X$。连同余项估计，
+\begin{align*}
+  \norm{F(x+h)-F(x)}_Y
+  &\le\norm{DF(x)[h]}_Y+\norm{r(h)}_Y\\
+  &\le\left(\opnorm{DF(x)}
+       +\frac{\norm{r(h)}_Y}{\norm h_X}\right)\norm h_X
+    \longrightarrow0.
+\end{align*}
+因此 Fr\'echet 可微必然推出函数在该点连续。第二个反例本身连续，说明连续只是这套模型的必要结果，不足以反推统一一阶近似。
+
+\subsubsection{坐标和对偶接口}
+
+若 $F=(F_1,\ldots,F_m):U\subseteq\R^n\to\R^m$ 在 $x$ 处 Fr\'echet 可微，则
+\[
+  DF(x)\in\mathcal L(\R^n,\R^m).
+\]
+在标准基下，$DF(x)[e_j]=D_{e_j}F(x)$ 是矩阵的第 $j$ 列，因此
+\[
+  J_F(x):=
+  \begin{bmatrix}
+    \partial_1F_1(x)&\cdots&\partial_nF_1(x)\\
+    \vdots&\ddots&\vdots\\
+    \partial_1F_m(x)&\cdots&\partial_nF_m(x)
+  \end{bmatrix},
+  \qquad
+  DF(x)[h]=J_F(x)h.
+\]
+$DF(x)$ 是线性映射，$J_F(x)$ 是它在所选基下的矩阵。
+
+熟悉的连续偏导判据也正是在验证统一余项。若附近的偏导存在且在 $x$ 处连续，沿坐标方向逐段展开可得
+\[
+  F(x+h)-F(x)-J_F(x)h=r(h),
+  \qquad
+  \frac{\norm{r(h)}_2}{\norm h_2}\longrightarrow0.
+\]
+这里需要的是附近偏导相对 $J_F(x)$ 的一致小变化；S 轨会把坐标折线、中值点和余项上界逐步写全。
+
+当输出是标量时，$DF(x)$ 的类型进一步简化为
+\[
+  df_x:=Df(x)\in\mathcal L(X,\R)=X^*.
+\]
+它接收 $h\in X$，输出一阶标量变化 $df_x[h]\in\R$。在 $X=\R^n$ 的标准坐标中，
+\[
+  df_x[h]=J_f(x)h
+  =\sum_{j=1}^n\partial_jf(x)h_j.
+\]
+此时得到的仍是对偶空间中的线性泛函；若要把它表示为原空间中的向量，还必须额外给定内积或其他对偶识别结构。
+
+\fi
+
+\ifAOneShowS
+\ifAOneShowN\clearpage\fi
+\ifAOneShowN
+  \subsection{S 轨：从头到尾可跟抄的证明板}
+\else
+  \subsection*{S 轨：从头到尾可跟抄的证明板}
+\fi
+
+S 轨按严格数学逻辑重排：先固定对象和三层性质，再逐项证明。每个公式块只完成一个证明动作，文字只说明当前为何能走到下一行。
+
+\begin{sflowenv}[S0　对象、定义与关系图]
+固定赋范空间 $X,Y$、开集 $U\subseteq X$、映射 $F:U\to Y$ 和 $x\in U$。记 $\mathcal L(X,Y)$ 为连续线性映射全体：
+\begin{align*}
+\mathrm{(D)}\;&:\quad
+  \forall v\in X,\quad
+  D_vF(x):=\lim_{\substack{t\to0\\t\ne0}}
+  \frac{F(x+tv)-F(x)}{t}\ \exists;\\
+\mathrm{(G)}\;&:\quad
+  \exists A\in\mathcal L(X,Y),\quad
+  \forall v\in X,\quad D_vF(x)=Av;\\
+\mathrm{(F)}\;&:\quad
+  \exists A\in\mathcal L(X,Y),\quad
+  \lim_{\substack{h\to0\\h\ne0}}
+  \frac{\norm{F(x+h)-F(x)-Ah}_Y}{\norm h_X}=0.
+\end{align*}
+目标关系为
 \[
   \mathrm{(F)}\Longrightarrow\mathrm{(G)}\Longrightarrow\mathrm{(D)},
+  \qquad
+  \mathrm{(D)}\nRightarrow\mathrm{(G)},
+  \qquad
+  \mathrm{(G)}\nRightarrow\mathrm{(F)}.
 \]
-而两个逆命题必须分别检验。
+\end{sflowenv}
 
-\subsection{S 轨示范：逐方向导数不推出线性一致}
-\begin{sboxenv}[S-A1.1：方向斜率不一定线性]
+\begin{sflowenv}[S1　先把一元导数写成模型]
+若 $f:\R\to\R$ 在 $x$ 处可导，令
+\[
+  r(h):=f(x+h)-f(x)-f'(x)h.
+\]
+则
 \begin{align*}
-f(x,y)
-&:=\begin{cases}
-\dfrac{x^3}{x^2+y^2},&(x,y)\neq0,\\[1mm]
-0,&(x,y)=0;
-\end{cases}\\
-|f(x,y)|
-&=\frac{|x|^3}{x^2+y^2}\le |x|\le\lVert(x,y)\rVert_2
-\Longrightarrow f(x,y)\xrightarrow[(x,y)\to0]{}0;\\
-v=(a,b)\neq0:\qquad
-f(tv)
-&=t\frac{a^3}{a^2+b^2},\qquad
-D_vf(0)=\frac{a^3}{a^2+b^2};\\
-D_{(1,0)}f(0)&=1,\qquad D_{(0,1)}f(0)=0,\qquad D_{(1,1)}f(0)=\frac12;\\
-D_{(1,1)}f(0)&\neq D_{(1,0)}f(0)+D_{(0,1)}f(0)
-\Longrightarrow \mathrm{(D)}\nRightarrow\mathrm{(G)}.
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+&\Longleftrightarrow
+\lim_{h\to0}\frac{f(x+h)-f(x)-f'(x)h}{h}=0\\
+&\Longleftrightarrow
+\lim_{h\to0}\frac{|r(h)|}{|h|}=0\\
+&\Longleftrightarrow
+f(x+h)=f(x)+f'(x)h+o(|h|).
 \end{align*}
-\end{sboxenv}
+对 $f(x)=x^2$，
+\[
+  (x+h)^2-x^2=2xh+h^2,
+  \qquad
+  \frac{|h^2|}{|h|}=|h|\to0,
+\]
+故一阶映射为 $Df(x)[h]=2xh$。
+\end{sflowenv}
 
-\begin{definitionnote}[术语在必要性显现后出现]
-$\mathrm{(G)}$ 称为 Gâteaux 可微；$\mathrm{(F)}$ 称为 Fréchet 可微。完整模块必须继续给出第二个反例、正式定义、唯一性、连续性、Jacobian 判据与对偶空间接口。本文件只用于版式和工作流原型。
-\end{definitionnote}
+\begin{sflowenv}[S2　反例一：$\mathrm{(D)}\nRightarrow\mathrm{(G)}$]
+令
+\[
+f(x,y):=
+\begin{cases}
+\dfrac{x^3}{x^2+y^2},&(x,y)\ne(0,0),\\[1mm]
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+先排除不连续，再计算全部方向导数：
+\begin{align*}
+|f(x,y)|
+&=\frac{|x|^3}{x^2+y^2}
+ \le|x|\le\norm{(x,y)}_2\longrightarrow0,\\
+\frac{f(ta,tb)-f(0)}{t}
+&=\frac{t^3a^3}{t(t^2a^2+t^2b^2)}
+ =\frac{a^3}{a^2+b^2}
+ \quad((a,b)\ne0),\\
+D_{(0,0)}f(0)&=0,
+\qquad
+D_{(a,b)}f(0)=\frac{a^3}{a^2+b^2}\quad((a,b)\ne0).
+\end{align*}
+所以 $\mathrm{(D)}$ 成立。若存在表示这些数值的线性映射 $A$，则
+\begin{align*}
+Ae_1&=D_{e_1}f(0)=1,
+&Ae_2&=D_{e_2}f(0)=0,\\
+A(e_1+e_2)&=Ae_1+Ae_2=1,
+&A(e_1+e_2)&=D_{e_1+e_2}f(0)=\frac12,
+\end{align*}
+矛盾，故 $\mathrm{(D)}\nRightarrow\mathrm{(G)}$。
+\end{sflowenv}
+
+\clearpage
+\enlargethispage{2\baselineskip}
+\begin{sflowenv}[S3　反例二：$\mathrm{(G)}\nRightarrow\mathrm{(F)}$]
+令
+\[
+g(x,y):=
+\begin{cases}
+\dfrac{x^4y}{x^6+y^2},&(x,y)\ne(0,0),\\[1mm]
+0,&(x,y)=(0,0).
+\end{cases}
+\]
+由 $2|x^3y|\le x^6+y^2$，
+\[
+|g(x,y)|
+=|x|\frac{|x^3y|}{x^6+y^2}
+\le\frac{|x|}{2}
+\le\frac12\norm{(x,y)}_2\longrightarrow0,
+\]
+故 $g$ 在原点连续。固定 $v=(a,b)$：
+\begin{align*}
+b\ne0:\quad
+\frac{g(ta,tb)-g(0)}{t}
+&=\frac{t^2a^4b}{t^4a^6+b^2}\longrightarrow0,\\
+b=0:\quad
+\frac{g(ta,0)-g(0)}{t}&=0.
+\end{align*}
+因此
+\[
+  D_vg(0)=0\quad(\forall v\in\R^2),
+  \qquad
+  A:=0\in\mathcal L(\R^2,\R),
+\]
+所以 $\mathrm{(G)}$ 成立。
+
+若 $\mathrm{(F)}$ 对某个 $B\in\mathcal L(\R^2,\R)$ 成立，则固定 $v\ne0$ 并令 $h=tv$：
+\begin{align*}
+\norm{\frac{g(tv)-g(0)}{t}-Bv}
+&=\frac{|g(tv)-g(0)-B(tv)|}{|t|}\\
+&=\norm v_2
+  \frac{|g(tv)-g(0)-B(tv)|}{\norm{tv}_2}
+  \longrightarrow0.
+\end{align*}
+故 $Bv=D_vg(0)=0$ 对所有 $v$ 成立，即 $B=0$。再取 $h_s=(s,s^3)$：
+\begin{align*}
+g(h_s)&=\frac{s^7}{s^6+s^6}=\frac{s}{2},
+&\norm{h_s}_2&=|s|\sqrt{1+s^4},\\
+\frac{|g(h_s)-g(0)-Bh_s|}{\norm{h_s}_2}
+&=\frac{|s|/2}{|s|\sqrt{1+s^4}}
+ \longrightarrow\frac12\ne0.
+\end{align*}
+矛盾，故 $\mathrm{(G)}\nRightarrow\mathrm{(F)}$。
+\end{sflowenv}
+
+\begin{sflowenv}[S4　统一余项的三种写法]
+设 $A\in\mathcal L(X,Y)$，并记
+\[
+  r_A(h):=F(x+h)-F(x)-Ah.
+\]
+则
+\begin{align*}
+\mathrm{(F)}
+&\Longleftrightarrow
+\frac{\norm{r_A(h)}_Y}{\norm h_X}\xrightarrow[h\to0]{}0\\
+&\Longleftrightarrow
+r_A(h)=\norm h_X\varepsilon(h),
+\quad \varepsilon(h)\in Y,
+\quad \varepsilon(h)\to0\\
+&\Longleftrightarrow
+F(x+h)=F(x)+Ah+o(\norm h_X).
+\end{align*}
+又因为 $\norm{Ah}_Y\le\opnorm A\norm h_X$，所以
+\[
+  Ah=O(\norm h_X),
+  \qquad
+  r_A(h)=o(\norm h_X).
+\]
+\end{sflowenv}
+
+\begin{sflowenv}[S5　$\mathrm{(F)}\Rightarrow\mathrm{(G)}\Rightarrow\mathrm{(D)}$]
+设 $\mathrm{(F)}$ 对 $A\in\mathcal L(X,Y)$ 成立。固定 $v\ne0$，令 $h=tv$：
+\begin{align*}
+\frac{F(x+tv)-F(x)}{t}-Av
+&=\frac{r_A(tv)}{t},\\
+\norm{\frac{r_A(tv)}{t}}_Y
+&=\frac{\norm{r_A(tv)}_Y}{|t|}
+ =\norm v_X\frac{\norm{r_A(tv)}_Y}{\norm{tv}_X}
+ \xrightarrow[t\to0]{}0.
+\end{align*}
+所以 $D_vF(x)=Av$。对 $v=0$，差商恒为 $0=A0$。于是
+\[
+  \forall v\in X,\quad D_vF(x)=Av,
+  \qquad
+  \mathrm{(F)}\Longrightarrow\mathrm{(G)}\Longrightarrow\mathrm{(D)}.
+\]
+\end{sflowenv}
+
+\clearpage
+\begin{sflowenv}[S6　模型唯一，并且函数连续]
+若 $A,B\in\mathcal L(X,Y)$ 都满足 $\mathrm{(F)}$，令
+\[
+r_A(h):=F(x+h)-F(x)-Ah,
+\qquad
+r_B(h):=F(x+h)-F(x)-Bh.
+\]
+两式相减得到 $(A-B)h=r_B(h)-r_A(h)$。固定 $v\ne0$，令 $h=tv$：
+\begin{align*}
+\frac{\norm{(A-B)v}_Y}{\norm v_X}
+&=\frac{\norm{(A-B)(tv)}_Y}{\norm{tv}_X}\\
+&\le
+\frac{\norm{r_A(tv)}_Y}{\norm{tv}_X}
++\frac{\norm{r_B(tv)}_Y}{\norm{tv}_X}
+\longrightarrow0.
+\end{align*}
+故 $(A-B)v=0$ 对所有 $v$ 成立，从而 $A=B$；唯一的 $A$ 记作 $DF(x)$。
+
+再由 $F(x+h)-F(x)=DF(x)[h]+r(h)$，
+\begin{align*}
+\norm{F(x+h)-F(x)}_Y
+&\le\norm{DF(x)[h]}_Y+\norm{r(h)}_Y\\
+&\le\left(\opnorm{DF(x)}
+ +\frac{\norm{r(h)}_Y}{\norm h_X}\right)\norm h_X
+\longrightarrow0.
+\end{align*}
+故 Fr\'echet 可微推出 $F$ 在 $x$ 处连续。
+\end{sflowenv}
+
+\begin{sflowenv}[S7\textsuperscript{+}　补充结构桥：连续线性模型场给出统一余项]
+设 $V\subseteq\R^n$ 是包含 $x$ 的开凸邻域，$F:V\to\R^m$，并有连续映射
+\[
+  A:V\to\mathcal L(\R^n,\R^m),
+  \qquad D_vF(z)=A(z)v
+\]
+对所有 $z\in V,v\in\R^n$ 成立。令 $\phi_h(t):=F(x+th)$；由
+$\phi_h'(t)=A(x+th)h$ 及一元微积分基本定理，
+\begin{align*}
+F(x+h)-F(x)-A(x)h
+&=\int_0^1\bigl(A(x+th)-A(x)\bigr)h\,dt,\\
+\frac{\norm{F(x+h)-F(x)-A(x)h}_2}{\norm h_2}
+&\le\sup_{0\le t\le1}
+  \opnorm{A(x+th)-A(x)}
+  \longrightarrow0.
+\end{align*}
+故 $F$ 在 $x$ 处满足 $\mathrm{(F)}$，且 $DF(x)=A(x)$。
+\end{sflowenv}
+
+\clearpage
+\begin{sflowenv}[S8　主判据：偏导在邻域存在且于点连续]
+设 $F=(F_1,\ldots,F_m):U\subseteq\R^n\to\R^m$，全部 $\partial_jF_i$ 在 $x$ 的某邻域内存在并在 $x$ 处连续。记
+\[
+J_F(x):=(\partial_jF_i(x))_{m\times n},
+\quad x^{(0)}:=x,
+\quad x^{(j)}:=x+(h_1,\ldots,h_j,0,\ldots,0).
+\]
+对每个 $i,j$，一元中值定理在 $x^{(j-1)}$ 与 $x^{(j)}$ 间给出
+\[
+  z_{ij}:=x^{(j-1)}+\theta_{ij}h_je_j,
+  \qquad 0<\theta_{ij}<1,
+\]
+使
+\begin{align*}
+F_i(x+h)-F_i(x)
+&=\sum_{j=1}^n
+  \bigl(F_i(x^{(j)})-F_i(x^{(j-1)})\bigr)\\
+&=\sum_{j=1}^n\partial_jF_i(z_{ij})h_j.
+\end{align*}
+取 $\rho_0>0$ 使 $\overline B(x,\rho_0)$ 落在该邻域内，并定义
+\[
+\omega(\rho):=
+\max_{\substack{1\le i\le m\\1\le j\le n}}
+\sup_{\norm{z-x}_2\le\rho}
+|\partial_jF_i(z)-\partial_jF_i(x)|.
+\]
+由各偏导在 $x$ 处连续，$\omega(\rho)\to0$。又有 $\norm{z_{ij}-x}_2\le\norm h_2$。若
+\[
+  r(h):=F(x+h)-F(x)-J_F(x)h,
+\]
+则
+\begin{align*}
+|r_i(h)|
+&\le\sum_{j=1}^n
+|\partial_jF_i(z_{ij})-\partial_jF_i(x)|\,|h_j|\\
+&\le\omega(\norm h_2)\sum_{j=1}^n|h_j|
+ \le\sqrt n\,\omega(\norm h_2)\norm h_2,\\
+\frac{\norm{r(h)}_2}{\norm h_2}
+&\le\sqrt{mn}\,\omega(\norm h_2)\longrightarrow0.
+\end{align*}
+故 $F$ 在 $x$ 处 Fr\'echet 可微，并且
+\[
+  DF(x)[h]=J_F(x)h.
+\]
+\end{sflowenv}
+
+\begin{sflowenv}[S9　标量值导数的对偶类型]
+若 $f:U\subseteq X\to\R$ 在 $x$ 处 Fr\'echet 可微，则
+\[
+  df_x:=Df(x)\in\mathcal L(X,\R)=X^*,
+  \qquad
+  h\in X\longmapsto df_x[h]\in\R.
+\]
+在 $X=\R^n$ 的标准坐标中，
+\begin{align*}
+df_x[h]
+&=Df(x)[h]
+=J_f(x)h\\
+&=\begin{bmatrix}\partial_1f(x)&\cdots&\partial_nf(x)\end{bmatrix}
+  \begin{bmatrix}h_1\\\vdots\\h_n\end{bmatrix}
+=\sum_{j=1}^n\partial_jf(x)h_j.
+\end{align*}
+$df_x$ 是对偶空间元素；若要把它表示为原空间向量，还需要额外的对偶识别结构。
+\end{sflowenv}
+
+\fi
+
+\ifAOneShowR
+\ifAOneShowS\clearpage\fi
+\ifAOneShowN
+  \subsection{R 轨：闭卷重建板}
+\else
+  \subsection*{R 轨：闭卷重建板}
+\fi
+
+\begin{rboxenv}[最小通过]
+精力有限时只完成三项；三项都能闭卷补回，A1 的主辨析才算保住。
+\begin{enumerate}[label=\textbf{M\arabic*.}]
+  \item \textbf{恢复三种量词。} 写出 $\mathrm{(D)}$、$\mathrm{(G)}$、$\mathrm{(F)}$；圈出 $\mathrm{(G)}$ 中同一个 $A$，并用 $h=tv$ 与 $h\to0$ 区分逐线极限和统一极限。
+  \item \textbf{恢复两种失败机制。} 用 $f(x,y)=x^3/(x^2+y^2)$ 的 $1,0,1/2$ 制造可加性矛盾；用 $g(x,y)=x^4y/(x^6+y^2)$ 恢复“全部零方向导数、模型只能为零、$h_s=(s,s^3)$ 上相对误差不趋零”。
+  \item \textbf{恢复主蕴含。} 从 $F(x+h)=F(x)+Ah+r(h)$ 与 $r(h)=o(\norm h)$ 出发，令 $h=tv$ 推出 $D_vF(x)=Av$；不得省略因子 $\norm v$。
+\end{enumerate}
+\end{rboxenv}
+
+\begin{rboxenv}[完整固化]
+完成最小通过后，再按需要补全下列接口。
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+  \item \textbf{补回两项保证。} 用两份余项证明模型唯一；用算子范数证明 Fr\'echet 可微推出点连续。
+  \item \textbf{辨认陌生写法。} 把
+  \[
+    F(x+h)-F(x)=Ah+\norm h_X\varepsilon(h),
+    \qquad \varepsilon(h)\to0,
+  \]
+  双向翻译成 $\mathrm{(F)}$ 的商式极限，并区分 $O(\norm h)$ 与 $o(\norm h)$。
+  \item \textbf{完成类型翻译。} 对 $F:\R^n\to\R^m$ 写出 $DF(x)$ 与 $J_F(x)$ 的类型及作用关系；对 $f:X\to\R$ 写出 $df_x$ 的输入和输出，不把它直接称为原空间向量。
+  \item \textbf{可选视觉回忆。} 不看原图填回七栏，并由图恢复
+  \[
+    \mathrm{(D)}\xrightarrow{+\,\mathrm{lin}}\mathrm{(G)}
+    \xrightarrow{+\,\mathrm{unif}}\mathrm{(F)},
+    \qquad
+    F(x+h)=F(x)+DF(x)[h]+o(\norm h_X).
+  \]
+\end{enumerate}
+\end{rboxenv}
+\fi

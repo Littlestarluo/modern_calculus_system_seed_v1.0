@@ -1,0 +1,24 @@
+\providecommand{\KnowledgeView}{all}
+\providecommand{\KnowledgeModuleLabel}{A2}
+\documentclass[11pt,a4paper]{article}
+\input{config/common_packages.tex}
+\input{config/common_typography.tex}
+\input{config/common_views.tex}
+\input{config/common_environments.tex}
+\input{config/landmark_base.tex}
+\input{config/landmark_A2.tex}
+
+\begin{document}
+\input{modules/A2/A2_shared.tex}
+\ifKnowledgeShowN
+  \input{modules/A2/A2_N.tex}
+\fi
+\ifKnowledgeShowS
+  \ifKnowledgeShowN\clearpage\fi
+  \input{modules/A2/A2_S.tex}
+\fi
+\ifKnowledgeShowR
+  \ifKnowledgeShowS\clearpage\fi
+  \input{modules/A2/A2_R.tex}
+\fi
+\end{document}

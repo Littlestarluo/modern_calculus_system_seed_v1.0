@@ -1,0 +1,102 @@
+\usepackage[UTF8,scheme=plain]{ctex}
+\usepackage[a4paper,margin=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{centernot}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,decorations.pathreplacing,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{etoolbox}
+
+\definecolor{ink}{HTML}{20252B}
+\definecolor{accent}{HTML}{2E5C75}
+\definecolor{pale}{HTML}{F3F7F9}
+\definecolor{rulegray}{HTML}{A7AFB5}
+\definecolor{midgray}{HTML}{5E6870}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.28em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.14}
+\setlist{leftmargin=2.15em,itemsep=0.25em,topsep=0.45em}
+\allowdisplaybreaks[2]
+
+% One module source, four reading surfaces.
+\newif\ifAOneShowN
+\newif\ifAOneShowS
+\newif\ifAOneShowR
+\newcommand{\AOneViewLabel}{A1 · 合并版}
+\ifdefstring{\AOneView}{N}{%
+  \AOneShowNtrue
+  \renewcommand{\AOneViewLabel}{A1 · 阅读讲义}%
+}{}
+\ifdefstring{\AOneView}{S}{%
+  \AOneShowStrue
+  \renewcommand{\AOneViewLabel}{A1 · 抄写本}%
+}{}
+\ifdefstring{\AOneView}{R}{%
+  \AOneShowRtrue
+  \renewcommand{\AOneViewLabel}{A1 · 重建页}%
+}{}
+\ifdefstring{\AOneView}{all}{%
+  \AOneShowNtrue
+  \AOneShowStrue
+  \AOneShowRtrue
+}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{个人现代数学知识系统}
+\fancyhead[R]{\AOneViewLabel}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{个人现代数学知识系统}
+  \fancyhead[R]{\AOneViewLabel}
+  \fancyfoot[C]{\thepage}
+}
+
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\opnorm}[1]{\left\lVert #1\right\rVert_{\mathrm{op}}}
+\newcommand{\R}{\mathbb R}
+
+\newtcolorbox{definitionnote}[1][]{%
+  enhanced,breakable,colback=white,colframe=accent,
+  boxrule=0pt,leftrule=1.1pt,arc=0mm,
+  left=2.4mm,right=1.5mm,top=1.2mm,bottom=1.2mm,
+  before skip=0.75em,after skip=0.75em,
+  title={#1},fonttitle=\bfseries\small,coltitle=ink,
+  colbacktitle=pale,titlerule=0pt
+}
+
+\newenvironment{sflowenv}[1][]{%
+  \par\addvspace{0.50em}%
+  \Needspace{3\baselineskip}%
+  \begingroup\small
+  \noindent\textbf{#1}\par\nobreak
+  \vspace{0.18em}%
+  \noindent{\color{rulegray}\rule{\linewidth}{0.4pt}}\par\nobreak
+  \vspace{0.20em}%
+  \setlength{\abovedisplayskip}{0.35em}%
+  \setlength{\belowdisplayskip}{0.35em}%
+  \setlength{\abovedisplayshortskip}{0.25em}%
+  \setlength{\belowdisplayshortskip}{0.25em}%
+  \setlength{\jot}{2pt}%
+}{%
+  \par\endgroup\addvspace{0.35em}%
+}
+
+\newtcolorbox{rboxenv}[1][]{%
+  enhanced,breakable,colback=pale,colframe=accent!65,
+  boxrule=0.5pt,arc=1mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  before skip=0.8em,after skip=0.8em,
+  title={#1},fonttitle=\bfseries\small,fontupper=\small,coltitle=ink,
+  colbacktitle=accent!18,titlerule=0pt
+}

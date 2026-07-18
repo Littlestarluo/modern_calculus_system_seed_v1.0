@@ -13,11 +13,14 @@
 5. 概念首次出现不得裸出现；先给临时性质标签/功能描述。
 6. 控制、机器人、规划、RL 等只作应用视图，不得反客为主。
 7. 不得在一次任务中扩写整本书。每次只完成一个明确地标或一个小型地标簇，并通过质量门。
+8. Goal 运行期间不得修改 `PROJECT_CHARTER.md`、`STYLE_GUIDE.md`、`AGENTS.md` 或 `golden/`。若发现规则确需改变，只能写入 `context/PROPOSED_RULE_CHANGES.md`，不得在当前 Goal 中实施。
+9. 每个新地标的数学、认知和版式审计必须委派给三个相互独立的只读 subagents；subagents 不得修改源文件，主代理须等待三份报告后统一修订。若当前环境无法提供这种只读审计，应记录为阻塞项并停止，不得以主代理自审替代。
 
 ## 每次任务流程
 
 1. 阅读 README、CURRENT_STATE、CHARTER、STYLE_GUIDE、ROADMAP、CHANGELOG。
 2. 选择 ROADMAP 中 `ready` 的一个最小任务。
+   若不存在字面状态为 `ready` 的任务，不得自行推断，必须停止并报告状态不一致。
 3. 先写验收标准与预期认知转换。
 4. 起草 N/S/R 与 TikZ 地标图。
 5. 编译 LaTeX；修复所有错误、溢出、孤行、字体与引用问题。

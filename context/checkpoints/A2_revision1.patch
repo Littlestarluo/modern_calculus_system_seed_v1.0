@@ -1,0 +1,277 @@
+diff --git a/modules/A2/A2_N.tex b/modules/A2/A2_N.tex
+index bfae2e7..68db226 100644
+--- a/modules/A2/A2_N.tex
++++ b/modules/A2/A2_N.tex
+@@ -1,8 +1,11 @@
++\begingroup
++\linespread{1.10}\selectfont
++
+ \section{\ATwoTitle}
+ 
+ \ATwoLandmark
+ 
+-\subsection{N 轨：同一份一阶测量怎样变成方向向量}
++\subsection{N 轨：同一份一阶测量怎样得到向量表示}
+ 
+ \subsubsection{微分已经能测量变化，但它还不是方向}
+ 
+@@ -23,7 +26,7 @@
+ \[
+   dq_p[h]=2h_1+4h_2.
+ \]
+-在标准基 $e_1,e_2$ 及其对偶基 $e^1,e^2$ 下，这个泛函写成
++在标准基 $e_1,e_2$ 及其对偶基 $e^1,e^2$（即 $e^i[e_j]=\delta^i_j$）下，这个泛函写成
+ \[
+   dq_p=2e^1+4e^2,
+   \qquad
+@@ -33,7 +36,7 @@
+ \]
+ $b$ 首先记录的是泛函 $dq_p$ 在对偶基下的坐标。把同一列数字直接写成向量 $2e_1+4e_2$，已经暗中使用了标准内积对向量与协向量的识别。坐标列相同，不等于对象的类型相同。
+ 
+-这一区分不妨碍二者同构。有限维中 $X$ 与 $X^*$ 维数相同，当然可以建立许多线性同构；关键是 $df_x$ 本身没有指定其中哪一个。因此应说：$X$ 与 $X^*$ 是不同类型，没有附加结构时不存在天然识别。
++这一区分不妨碍二者同构。有限维中 $X$ 与 $X^*$ 维数相同，当然可以建立许多线性同构；关键是 $df_x$ 本身没有指定其中哪一个。因此应说：$X$ 与 $X^*$ 是不同类型，没有附加结构时不存在天然识别。$X^*$ 中这种作用于扰动并输出标量的线性泛函，称为\textbf{协向量}。
+ 
+ \subsubsection{选择内积以后，代表向量由一个方程确定}
+ 
+@@ -42,7 +45,9 @@ $b$ 首先记录的是泛函 $dq_p$ 在对偶基下的坐标。把同一列数
+   g_G(u,h):=u^{\mathsf T}Gh,
+   \qquad G=G^{\mathsf T}\succ0.
+ \]
+-这个内积同时规定长度 $\norm h_G:=\sqrt{h^{\mathsf T}Gh}$ 和单位球。现在寻找一个向量 $w_G\in X$，要求它通过这个内积恢复原来的每一次测量：
++这个内积同时规定长度 $\norm h_G:=\sqrt{h^{\mathsf T}Gh}$ 和单位球。
++
++现在寻找一个向量 $w_G\in X$，要求它通过这个内积恢复原来的每一次测量：
+ \[
+   dq_p[h]=g_G(w_G,h)
+   \qquad(\forall h\in\R^2).
+@@ -84,7 +89,7 @@ $b$ 首先记录的是泛函 $dq_p$ 在对偶基下的坐标。把同一列数
+   =2h_1+4h_2
+   =g_G\!\left(\begin{bmatrix}2\\1\end{bmatrix},h\right).
+ \]
+-加权内积把第二坐标的长度代价放大了四倍，因此同样的线性测量只需较小的第二坐标分量来表示。改变的是代表向量，不变的是 $dq_p[h]$。
++加权内积把第二坐标对\emph{平方长度}的贡献放大了四倍；沿 $e_2$ 的长度则由 $|t|$ 变为 $2|t|$。因此同样的线性测量只需较小的第二坐标分量来表示。改变的是代表向量，不变的是线性泛函 $dq_p$。
+ 
+ 前面的方程已经完成了所需构造。现在把它回收成标准名称。
+ 
+@@ -164,13 +169,13 @@ $b$ 首先记录的是泛函 $dq_p$ 在对偶基下的坐标。把同一列数
+   \quad
+   h_{\max}^{G}=\begin{bmatrix}1/\sqrt2\\1/(2\sqrt2)\end{bmatrix}.
+ \]
+-两种单位球不同，最大化所允许的方向集合也不同，所以“最陡”必然依赖所选度量。这不是梯度记号造成的差别，而是长度约束已经改变。
++一般地，单位约束 $\{h:\norm h_G=1\}$ 和梯度表示都依赖 $G$，所以最陡问题本身依赖所选度量；在这个固定例子中，上面的数值进一步确认代表向量、最陡方向和最大一阶变化都确实改变。这不是梯度记号造成的差别，而是表示规则与长度约束已经改变。
+ 
+-\subsubsection{无限维时必须重新核对拓扑}
++\subsubsection{无限维时必须说明连续性按哪个范数判断}
+ 
+ 有限维中所有范数等价，线性泛函自动连续，因此前面的 $R_G:X\to X^*$ 没有连续性歧义。无限维中不能沿用这一步而不检查条件。
+ 
+-若 $(X,g)$ 是实 Hilbert 空间，并且 $X^*$ 明确表示相对于
++下面只界定推广边界，不另作一套主证明。若一个实内积空间在内积范数下完备，就称为\textbf{实 Hilbert 空间}。设 $(X,g)$ 是这样的空间，并且 $X^*$ 明确表示相对于
+ \[
+   \norm x_g:=\sqrt{g(x,x)}
+ \]
+@@ -179,8 +184,10 @@ $b$ 首先记录的是泛函 $dq_p$ 在对偶基下的坐标。把同一列数
+   R_g:X\to X^*,
+   \qquad R_g(v)=g(v,\cdot)
+ \]
+-是等距线性同构。这里的完备性和“连续对偶相对于哪一个范数”都是结论的一部分。
++是等距线性同构。完备性以及“连续对偶相对于哪一个范数”，都是该断言不可省略的前提。
+ 
+ 一般赋范空间或非完备内积空间中，$R_g$ 不保证满射。若在一个无限维赋范空间上另选内积，而内积范数与原范数不兼容，那么 $g(v,\cdot)$ 甚至未必属于原范数所定义的连续对偶。此时不能把两个不同拓扑下的 $X^*$ 写成同一个对象。
+ 
+-最后只保留一个应用接口。任意正定矩阵 $G$ 都给出坐标形式 $G^{-1}b$。当 $G$ 取 Fisher 信息矩阵时，这一度量—对偶转换给出自然梯度；当 $G^{-1}$ 用于数值尺度修正时，它与预条件梯度呈现相同的代数形式。共享 $G^{-1}b$ 的形式并不使这些概念无条件相同，具体含义仍由 $G$ 的来源决定。
++最后只保留一个应用接口。任意正定矩阵 $G$ 都给出坐标形式 $G^{-1}b$。当统计模型给出的 Fisher 信息矩阵在所讨论点正定、可逆，并被用作度量矩阵时，这一度量—对偶转换给出自然梯度；当 $G^{-1}$ 用于数值尺度修正时，它与预条件梯度呈现相同的代数形式。共享 $G^{-1}b$ 的形式并不使这些概念无条件相同，具体含义仍由 $G$ 的来源决定。
++
++\endgroup
+diff --git a/modules/A2/A2_R.tex b/modules/A2/A2_R.tex
+index 8cf1a6b..cd99507 100644
+--- a/modules/A2/A2_R.tex
++++ b/modules/A2/A2_R.tex
+@@ -22,7 +22,7 @@
+   \]
+ 
+   \item \textbf{从协向量坐标重建梯度。}
+-  已知
++  先说明 $b$ 是 $df_x$ 在哪个基下的坐标，以及为什么在 $G$ 尚未给定时它还不是梯度。随后使用
+   \[
+     df_x[h]=b^{\mathsf T}h,
+     \qquad
+diff --git a/modules/A2/A2_S.tex b/modules/A2/A2_S.tex
+index 752bc0d..dc730f2 100644
+--- a/modules/A2/A2_S.tex
++++ b/modules/A2/A2_S.tex
+@@ -1,7 +1,7 @@
+ \ifKnowledgeShowN
+-  \subsection{S 轨：从协向量到梯度与最陡方向}
++  \subsection{S 轨：从一阶线性泛函到梯度与最陡方向}
+ \else
+-  \subsection*{S 轨：从协向量到梯度与最陡方向}
++  \subsection*{S 轨：从一阶线性泛函到梯度与最陡方向}
+ \fi
+ 
+ S 轨先在有限维实空间中完成全部构造和证明，再单独标明 Hilbert 空间推广所需的拓扑条件。
+@@ -9,7 +9,7 @@ S 轨先在有限维实空间中完成全部构造和证明，再单独标明 Hi
+ \begin{sflowenv}[S0　对象、类型与目标]
+ 固定
+ \[
+-X=\R^n,
++X=\R^n\ (n\ge1),
+ \qquad
+ G=G^{\mathsf T}\succ0,
+ \qquad
+@@ -17,11 +17,11 @@ g_G(u,h):=u^{\mathsf T}Gh,
+ \qquad
+ \norm h_G:=\sqrt{h^{\mathsf T}Gh}.
+ \]
+-记 $X^*$ 为 $X$ 的连续对偶。有限维中所有线性泛函都连续。对 $df_x\in X^*$，目标是求唯一 $w\in X$，使
++记 $X^*$ 为 $X$ 的连续对偶。有限维中所有线性泛函都连续；$X^*$ 中这种作用于扰动并输出标量的线性泛函称为协向量。对 $df_x\in X^*$，目标是求唯一 $w\in X$，使
+ \[
+ df_x[h]=g_G(w,h)\qquad(\forall h\in X).
+ \]
+-$df_x$ 与 $w$ 类型不同；$w$ 只有在 $G$ 给定后才被确定。
++$df_x$ 与 $w$ 类型不同；未给定 $G$ 时，$df_x=\nabla f(x)$ 类型不一致，$w$ 只有在 $G$ 给定后才被确定。
+ \end{sflowenv}
+ 
+ \begin{sflowenv}[S1　有限维 Riesz 映射是线性同构]
+@@ -43,10 +43,13 @@ R_G(au+cv)[h]
+ \]
+ 由 $G\succ0$ 得 $v=0$，所以 $R_G$ 单射。
+ 
+-任取 $\ell\in X^*$。在标准基及其对偶基下存在唯一 $b\in\R^n$，使
++任取 $\ell\in X^*$。设 $e_1,\ldots,e_n$ 为标准基，$e^1,\ldots,e^n$ 为满足 $e^i[e_j]=\delta^i_j$ 的对偶基。存在唯一坐标列 $b\in\R^n$，使
+ \[
++\ell=\sum_{j=1}^n b_j e^j,
++\qquad
+ \ell[h]=b^{\mathsf T}h\qquad(\forall h\in X).
+ \]
++$b$ 是协向量 $\ell$ 在对偶基下的坐标，并不是预先存在的梯度向量。
+ 令 $v:=G^{-1}b$。由 $G^{\mathsf T}=G$，
+ \[
+ R_G(v)[h]
+@@ -58,18 +61,14 @@ R_G(v)[h]
+ 故 $R_G(v)=\ell$，所以 $R_G$ 满射。综上 $R_G$ 是线性同构。
+ \end{sflowenv}
+ 
+-\begin{sflowenv}[S2　坐标列 $b$ 是协向量坐标]
+-若
++\begin{sflowenv}[S2　从协向量坐标解出代表向量]
++若 $df_x$ 在对偶基下的坐标列为
+ \[
+-df_x=\sum_{j=1}^n b_j e^j,
+-\qquad
+ b:=\begin{bmatrix}b_1\\\vdots\\b_n\end{bmatrix},
++\qquad
++df_x[h]=b^{\mathsf T}h,
+ \]
+-则 $b$ 首先表示 $df_x$ 在对偶基下的坐标，并满足
+-\[
+-df_x[h]=b^{\mathsf T}h.
+-\]
+-设 $w\in X$ 是它在 $g_G$ 下的代表。于是
++则 $b$ 尚不是梯度。设 $w\in X$ 是 $df_x$ 在 $g_G$ 下的代表，于是
+ \begin{align*}
+ b^{\mathsf T}h
+ &=df_x[h]
+@@ -84,7 +83,11 @@ Gw=b,
+ \qquad
+ w=G^{-1}b.
+ \]
+-只有在 $G=I$ 时，$w$ 的坐标才与 $b$ 偶然相同。
++若 $G=I$，则对所有 $b$ 都有 $w=b$。对某个固定 $b$，
++\[
++w=b\quad\Longleftrightarrow\quad Gb=b,
++\]
++所以即使 $G\ne I$，两列坐标也可能在某个特定协向量上偶然相同。
+ \end{sflowenv}
+ 
+ \Needspace{12\baselineskip}
+@@ -174,11 +177,10 @@ w:=\operatorname{grad}_G f(x),
+ =\frac{g_G(w,w)}{\norm w_G}
+ =\norm w_G.
+ \]
+-若 $w=0$，则 $df_x=R_G(0)=0$，两边均为零。因此
++若 $w=0$，则 $df_x=R_G(0)=0$，两边均为零。因此 $R_G$ 在 $G$-范数与其诱导的对偶范数之间是等距同构，且
+ \[
+ \boxed{\norm{df_x}_{G,*}=\norm{\operatorname{grad}_G f(x)}_G}.
+ \]
+-这也证明 $R_G$ 在 $G$-范数与其诱导的对偶范数之间是等距同构。
+ \end{sflowenv}
+ 
+ \begin{sflowenv}[S6　最陡上升、最陡下降与零微分]
+@@ -198,7 +200,11 @@ h_{\min}:=-\frac{w}{\norm w_G},
+ \qquad
+ \min_{\norm h_G=1}df_x[h]=-\norm w_G.
+ \]
+-Cauchy--Schwarz 的等号条件还给出这两个方向的唯一性。
++Cauchy--Schwarz 的等号成立时 $h=\lambda w$。再由 $\norm h_G=1$，
++\[
++|\lambda|=\frac1{\norm w_G}.
++\]
++最大值要求 $\lambda>0$，最小值要求 $\lambda<0$，因此分别唯一得到 $h_{\max}=w/\norm w_G$ 与 $h_{\min}=-w/\norm w_G$。
+ 
+ 若 $w=0$，则
+ \[
+@@ -208,40 +214,28 @@ df_x[h]=g_G(0,h)=0\qquad(\forall h),
+ \end{sflowenv}
+ 
+ \begin{sflowenv}[S7　固定例子的两种单位球与最陡方向]
+-标准内积下，
+-\[
+-w_I=\begin{bmatrix}2\\4\end{bmatrix},
+-\qquad
+-\norm{w_I}_I=2\sqrt5,
+-\qquad
+-h_{\max}^{I}=\frac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix}.
+-\]
+-加权内积 $G=\operatorname{diag}(1,4)$ 下，
+-\[
+-w_G=\begin{bmatrix}2\\1\end{bmatrix},
+-\qquad
+-\norm{w_G}_G
+-=\sqrt{\begin{bmatrix}2&1\end{bmatrix}
+-G\begin{bmatrix}2\\1\end{bmatrix}}
+-=2\sqrt2,
+-\]
+-\[
+-h_{\max}^{G}
+-=\frac{w_G}{\norm{w_G}_G}
+-=\begin{bmatrix}1/\sqrt2\\1/(2\sqrt2)\end{bmatrix}.
+-\]
+-约束集合分别为
++\begin{align*}
++G=I:\quad
++&w_I=\begin{bmatrix}2\\4\end{bmatrix},
++&&\norm{w_I}_I=2\sqrt5,
++&&h_{\max}^{I}=\frac1{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix};\\
++G=\operatorname{diag}(1,4):\quad
++&w_G=\begin{bmatrix}2\\1\end{bmatrix},
++&&\norm{w_G}_G=2\sqrt2,
++&&h_{\max}^{G}=\begin{bmatrix}1/\sqrt2\\1/(2\sqrt2)\end{bmatrix}.
++\end{align*}
++相应的单位约束为
+ \[
+ h_1^2+h_2^2=1,
+ \qquad
+ h_1^2+4h_2^2=1.
+ \]
+-单位球已经改变，因此最陡方向和最大一阶变化也随 $G$ 改变。
++一般地，梯度表示与最陡问题的约束集合依赖 $G$；在本例中，两组计算确认最陡方向和最大一阶变化都确实改变。
+ \end{sflowenv}
+ 
+ \enlargethispage{3\baselineskip}
+-\begin{sflowenv}[S8　实 Hilbert 空间版本与边界]
+-若 $(X,g)$ 是实 Hilbert 空间，且 $X^*$ 表示相对于
++\begin{sflowenv}[S8　无限维时按哪个范数判断连续性]
++若一个实内积空间在内积范数下完备，就称为实 Hilbert 空间。设 $(X,g)$ 是这样的空间，且 $X^*$ 表示相对于
+ $\norm x_g:=\sqrt{g(x,x)}$ 的连续对偶，则 Riesz 表示定理断言
+ \[
+ R_g:X\to X^*,
+@@ -259,7 +253,7 @@ $\operatorname{grad}_g f(x)=R_g^{-1}(df_x)$。本节完整证明的是有限维
+ \[
+ \operatorname{grad}_G f(x)=G^{-1}b.
+ \]
+-取 Fisher 信息矩阵时，这一转换给出自然梯度；用 $G^{-1}$ 修正数值尺度时，它与预条件梯度共享代数形式。具体含义仍由 $G$ 的来源决定，因此
++当统计模型给出的 Fisher 信息矩阵在所讨论点正定、可逆，并作为度量矩阵时，这一转换给出自然梯度；用 $G^{-1}$ 修正数值尺度时，它与预条件梯度共享代数形式。具体含义仍由 $G$ 的来源决定，因此
+ \[
+ \boxed{\text{共享 }G^{-1}b\text{ 的形式}\ \ne\ \text{概念无条件等同}.}
+ \]

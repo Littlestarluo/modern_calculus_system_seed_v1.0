@@ -1,0 +1,34 @@
+\newtcolorbox{definitionnote}[1][]{%
+  enhanced,breakable,colback=white,colframe=accent,
+  boxrule=0pt,leftrule=1.1pt,arc=0mm,
+  left=2.4mm,right=1.5mm,top=1.2mm,bottom=1.2mm,
+  before skip=0.75em,after skip=0.75em,
+  title={#1},fonttitle=\bfseries\small,coltitle=ink,
+  colbacktitle=pale,titlerule=0pt
+}
+
+\newenvironment{sflowenv}[1][]{%
+  \par\addvspace{0.50em}%
+  \Needspace{3\baselineskip}%
+  \begingroup\small
+  \noindent\textbf{#1}\par\nobreak
+  \vspace{0.18em}%
+  \noindent{\color{rulegray}\rule{\linewidth}{0.4pt}}\par\nobreak
+  \vspace{0.20em}%
+  \setlength{\abovedisplayskip}{0.35em}%
+  \setlength{\belowdisplayskip}{0.35em}%
+  \setlength{\abovedisplayshortskip}{0.25em}%
+  \setlength{\belowdisplayshortskip}{0.25em}%
+  \setlength{\jot}{2pt}%
+}{%
+  \par\endgroup\addvspace{0.35em}%
+}
+
+\newtcolorbox{rboxenv}[1][]{%
+  enhanced,breakable,colback=pale,colframe=accent!65,
+  boxrule=0.5pt,arc=1mm,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  before skip=0.8em,after skip=0.8em,
+  title={#1},fonttitle=\bfseries\small,fontupper=\small,coltitle=ink,
+  colbacktitle=accent!18,titlerule=0pt
+}
